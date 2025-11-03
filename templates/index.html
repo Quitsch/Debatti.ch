@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debatti.ch - Sprach-Sparring für Verhandlung & Verkauf</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚔️</text></svg>">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚔️ Debatti.ch</h1>
+            <p class="subtitle">Sprach-Sparring für Verhandlung & Verkauf</p>
+        </header>
+
+        <div class="controls-section">
+            <div class="mode-selection">
+                <label for="mode">Trainingsmodus:</label>
+                <select id="mode">
+                    <option value="verhandlung">Verhandeln in schwierigen Situationen</option>
+                    <option value="verkauf">Verkaufen hochwertiger Produkte</option>
+                </select>
+            </div>
+
+            <div class="difficulty-selection">
+                <label for="difficulty">Härtegrad:</label>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn" data-level="1">1 - Fair</button>
+                    <button class="difficulty-btn active" data-level="2">2 - Hart</button>
+                    <button class="difficulty-btn" data-level="3">3 - Sehr Hart</button>
+                </div>
+            </div>
+
+            <div class="round-counter">
+                <span>Runde <strong id="current-round">0</strong> / 10</span>
+            </div>
+        </div>
+
+        <div class="recorder-section">
+            <button id="record-btn" class="btn-primary">
+                <span class="icon">🎙️</span>
+                <span class="text">Aufnahme starten</span>
+            </button>
+            
+            <button id="stop-btn" class="btn-secondary" disabled>
+                <span class="icon">⏹️</span>
+                <span class="text">Stopp</span>
+            </button>
+
+            <div id="recording-indicator" class="recording-indicator hidden">
+                <span class="pulse"></span>
+                Aufnahme läuft...
+            </div>
+        </div>
+
+        <div class="transcript-section">
+            <h3>Transkript</h3>
+            <div id="transcript-area" class="transcript-area">
+                <p class="placeholder">Ihr Transkript erscheint hier...</p>
+            </div>
+        </div>
+
+        <div id="response-section" class="response-section hidden">
+            <h3>Sparringspartner</h3>
+            <div id="response-text" class="response-text"></div>
+            
+            <button id="play-audio-btn" class="btn-play">
+                <span class="icon">▶️</span>
+                <span class="text">Abspielen</span>
+            </button>
+            
+            <audio id="audio-player" style="display: none;"></audio>
+        </div>
+
+        <div id="feedback-section" class="feedback-section hidden">
+            <h3>Feedback</h3>
+            <div id="feedback-text" class="feedback-text"></div>
+        </div>
+
+        <div class="export-section">
+            <button id="export-btn" class="btn-export" disabled>
+                <span class="icon">📥</span>
+                <span class="text">Transkript exportieren (.txt)</span>
+            </button>
+        </div>
+
+        <div id="error-message" class="error-message hidden"></div>
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <span>Verarbeitung läuft...</span>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
