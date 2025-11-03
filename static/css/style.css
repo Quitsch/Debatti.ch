@@ -45,6 +45,9 @@ header{display:flex;align-items:flex-start;justify-content:space-between;margin:
   padding:20px;
   box-shadow:var(--shadow);
 }
+.panel.compact{
+  padding:16px;
+}
 
 /* Typo */
 .h2{font-size:22px;font-weight:800;margin:0 0 8px;letter-spacing:.02em}
@@ -95,8 +98,7 @@ header{display:flex;align-items:flex-start;justify-content:space-between;margin:
   justify-content:center;
 }
 #stop-btn{
-  min-width:140px;
-  padding:10px 16px;
+  min-width:220px;
 }
 
 /* Inputs */
