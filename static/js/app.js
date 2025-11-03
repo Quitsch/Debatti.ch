@@ -40,18 +40,18 @@ async function initSession() {
 
 function showError(message) {
     errorMessage.textContent = message;
-    errorMessage.style.display = 'block';
+    errorMessage.classList.remove('hidden');
     setTimeout(() => {
-        errorMessage.style.display = 'none';
+        errorMessage.classList.add('hidden');
     }, 5000);
 }
 
 function showLoading() {
-    loading.style.display = 'block';
+    loading.classList.remove('hidden');
 }
 
 function hideLoading() {
-    loading.style.display = 'none';
+    loading.classList.add('hidden');
 }
 
 difficultyButtons.forEach(btn => {
@@ -99,7 +99,7 @@ recordBtn.addEventListener('click', async () => {
         mediaRecorder.start();
         recordBtn.disabled = true;
         stopBtn.disabled = false;
-        recordingIndicator.style.display = 'block';
+        recordingIndicator.classList.remove('hidden');
 
     } catch (error) {
         showError('Fehler beim Zugriff auf Mikrofon: ' + error.message);
@@ -111,7 +111,7 @@ stopBtn.addEventListener('click', () => {
         mediaRecorder.stop();
         recordBtn.disabled = false;
         stopBtn.disabled = true;
-        recordingIndicator.style.display = 'none';
+        recordingIndicator.classList.add('hidden');
     }
 });
 
@@ -163,10 +163,10 @@ async function processAudio(blob) {
         const replyData = await replyResponse.json();
 
         responseText.textContent = replyData.response;
-        responseSection.style.display = 'block';
+        responseSection.classList.remove('hidden');
 
         feedbackText.textContent = replyData.feedback;
-        feedbackSection.style.display = 'block';
+        feedbackSection.classList.remove('hidden');
 
         currentRound = replyData.round;
         currentRoundDisplay.textContent = currentRound;

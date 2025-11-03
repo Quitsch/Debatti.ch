@@ -15,11 +15,11 @@
                 <span class="word">Debatti.ch</span>
             </a>
         </header>
-        <div class="hr"></div>
+        <div class="headerline"></div>
         <p class="lead">Sprach-Sparring für Verhandlung & Verkauf</p>
 
-        <div class="card" style="margin-bottom:20px">
-            <div style="margin-bottom:16px">
+        <div class="card">
+            <div>
                 <label class="section-title">Trainingsmodus</label>
                 <select id="mode">
                     <option value="verhandlung">Verhandeln in schwierigen Situationen</option>
@@ -27,7 +27,7 @@
                 </select>
             </div>
 
-            <div style="margin-bottom:16px">
+            <div>
                 <label class="section-title">Härtegrad</label>
                 <div class="toggle">
                     <div class="opt" data-level="1">1 - Fair</div>
@@ -41,8 +41,8 @@
             </div>
         </div>
 
-        <div class="card" style="margin-bottom:20px;text-align:center">
-            <button id="record-btn" class="btn btn-gold" style="margin-right:10px">
+        <div class="card">
+            <button id="record-btn" class="btn btn-gold">
                 🎙️ Aufnahme starten
             </button>
             
@@ -50,58 +50,48 @@
                 ⏹️ Stopp
             </button>
 
-            <div id="recording-indicator" style="display:none;margin-top:16px;color:#ff4444;font-weight:700">
-                <span style="display:inline-block;width:10px;height:10px;background:#ff4444;border-radius:50%;margin-right:8px;animation:pulse 1.5s infinite"></span>
+            <div id="recording-indicator" class="hidden">
+                <span class="pulse"></span>
                 Aufnahme läuft...
             </div>
         </div>
 
-        <div class="card" style="margin-bottom:20px">
-            <div class="section-title">Transkript</div>
-            <div id="transcript-area" style="background:#0f1320;border:1px solid var(--line);border-radius:10px;padding:16px;min-height:80px;color:var(--white)">
-                <p style="color:var(--muted);font-style:italic;margin:0">Ihr Transkript erscheint hier...</p>
+        <div class="card">
+            <h3>Transkript</h3>
+            <div id="transcript-area" class="content-box">
+                <p class="placeholder">Ihr Transkript erscheint hier...</p>
             </div>
         </div>
 
-        <div id="response-section" class="card" style="margin-bottom:20px;display:none">
-            <div class="section-title">Sparringspartner</div>
-            <div id="response-text" style="background:#0f1320;border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--white);line-height:1.6"></div>
+        <div id="response-section" class="card hidden">
+            <h3>Sparringspartner</h3>
+            <div id="response-text" class="content-box"></div>
             
-            <button id="play-audio-btn" class="btn btn-vi" style="margin-top:16px;width:100%">
+            <button id="play-audio-btn" class="btn btn-vi">
                 ▶️ Abspielen
             </button>
             
-            <audio id="audio-player" style="display:none"></audio>
+            <audio id="audio-player"></audio>
         </div>
 
-        <div id="feedback-section" class="card" style="margin-bottom:20px;display:none">
-            <div class="section-title">Feedback</div>
-            <div id="feedback-text" style="background:#0f1320;border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--white);white-space:pre-wrap"></div>
+        <div id="feedback-section" class="card hidden">
+            <h3>Feedback</h3>
+            <div id="feedback-text" class="content-box feedback-content"></div>
         </div>
 
-        <div class="card" style="margin-bottom:20px">
-            <button id="export-btn" class="btn btn-ghost" style="width:100%" disabled>
+        <div class="card">
+            <button id="export-btn" class="btn btn-vi" disabled>
                 📥 Transkript exportieren (.txt)
             </button>
         </div>
 
-        <div id="error-message" style="display:none;background:#ff4444;color:#fff;padding:16px;border-radius:10px;margin-bottom:20px;font-weight:700;text-align:center"></div>
+        <div id="error-message" class="error-box hidden"></div>
         
-        <div id="loading" style="display:none;background:var(--card);border:2px solid var(--violett);border-radius:10px;padding:20px;margin-bottom:20px;text-align:center">
-            <div style="width:30px;height:30px;border:4px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:0 auto 12px;animation:spin 1s linear infinite"></div>
-            <span style="color:var(--gold);font-weight:700">Verarbeitung läuft...</span>
+        <div id="loading" class="loading-box hidden">
+            <div class="spinner"></div>
+            <span>Verarbeitung läuft...</span>
         </div>
     </div>
-
-    <style>
-    @keyframes pulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.5; transform: scale(1.2); }
-    }
-    @keyframes spin {
-        to { transform: rotate(360deg); }
-    }
-    </style>
 
     <script src="/static/js/app.js"></script>
 </body>
