@@ -9,13 +9,12 @@
 </head>
 <body>
     <div class="wrap">
-        <header>
-            <a href="/" class="brand">
-                <div class="logo"></div>
-                <span class="word">Debatti.ch</span>
-            </a>
-        </header>
-        <div class="headerline"></div>
+        <a class="brand" href="/">
+            <div class="logo" aria-hidden="true"></div>
+            <div class="word">Debatti.ch</div>
+        </a>
+        <div class="hr"></div>
+
         <p class="lead">Sprach-Sparring für Verhandlung & Verkauf</p>
 
         <div class="card">
@@ -42,7 +41,7 @@
         </div>
 
         <div class="card">
-            <button id="record-btn" class="btn btn-gold">
+            <button id="record-btn" class="btn btn-primary">
                 🎙️ Aufnahme starten
             </button>
             
@@ -67,7 +66,7 @@
             <h3>Sparringspartner</h3>
             <div id="response-text" class="content-box"></div>
             
-            <button id="play-audio-btn" class="btn btn-vi">
+            <button id="play-audio-btn" class="btn btn-primary">
                 ▶️ Abspielen
             </button>
             
@@ -80,7 +79,7 @@
         </div>
 
         <div class="card">
-            <button id="export-btn" class="btn btn-vi" disabled>
+            <button id="export-btn" class="btn btn-primary" disabled>
                 📥 Transkript exportieren (.txt)
             </button>
         </div>
