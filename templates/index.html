@@ -31,13 +31,11 @@
                 <div class="opt active" data-level="2">2 - Hart</div>
                 <div class="opt" data-level="3">3 - Sehr Hart</div>
             </div>
-
-            <div class="counter">Runde <strong id="current-round">0</strong> / 10</div>
         </div>
 
-        <div class="panel record mt-28">
+        <div class="panel record mt-14">
             <div class="record-stack">
-                <button class="btn btn-primary" id="btnRecord">🎙️ Aufnahme starten</button>
+                <button class="btn btn-primary" id="btnRecord">Aufnahme starten</button>
                 <button class="btn" id="btnStop" disabled><span class="stop-icon"></span> Stopp</button>
             </div>
             
@@ -47,7 +45,9 @@
             </div>
         </div>
 
-        <div class="panel mt-28">
+        <div class="counter" id="counter">Runde <strong id="current-round">0</strong> / 10</div>
+
+        <div class="panel mt-14">
             <div class="section-title">Transkript</div>
             <textarea id="transcript-area" rows="6" placeholder="Ihr Transkript erscheint hier…" readonly></textarea>
         </div>
