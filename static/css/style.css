@@ -31,7 +31,8 @@ header{display:flex;align-items:flex-start;justify-content:space-between;margin:
   font-size:64px; line-height:1; color:var(--violett);   /* doppelt so gross */
 }
 .tagline{
-  margin-top:6px; font-size:18px; color:var(--graphit); opacity:.9;
+  margin-bottom:8px; font-size:32px; color:var(--violett); 
+  font-weight:700; letter-spacing:.02em;
 }
 
 /* Violette Trennlinie */
