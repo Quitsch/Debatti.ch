@@ -1,65 +1,43 @@
 :root{
-  --gold:#CEAF94;
-  --violett:#681088;
-  --white:#F5F7FA;
-  --graphit:#121212;
-  --bg:#0F1115;
-  --card:#161A23;
-  --line:#272C3A;
-  --muted:#C7CCDA;
+  --gold:#CEAF94;      /* Seitenhintergrund */
+  --violett:#681088;   /* Akzent (Titel, Linien, Aktives) */
+  --white:#FFFFFF;     /* Boxen, Buttons */
+  --graphit:#121212;   /* Text */
+  --muted:#4A4A4A;     /* Sekundärtext */
+  --line:#E3D7CB;      /* feine Linien auf Gold */
+  --shadow:0 8px 18px rgba(0,0,0,.08);
 }
+
+/* Reset */
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
   margin:0;
   font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
-  color:var(--white);
-  background:radial-gradient(1200px 800px at 12% -10%, #181420 0%, var(--bg) 70%);
+  color:var(--graphit);
+  background:var(--gold);          /* WICHTIG: Gold als Seitenhintergrund */
 }
+
+/* Container */
 .wrap{max-width:1100px;margin:0 auto;padding:28px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
-.brand .logo{width:28px;height:28px;background:url('/static/favicon32.png') center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(206,175,148,.4))}
-.brand .word{font-weight:900;letter-spacing:.2px}
-.hr{height:1px;background:linear-gradient(90deg,var(--gold),transparent 30%);opacity:.6;margin:14px 0 26px}
 
+/* Header / Marke */
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--graphit)}
+.brand .logo{width:32px;height:32px;background:url('/static/favicon32.png') center/contain no-repeat}
+.brand .word{font-weight:900;letter-spacing:.2px;font-size:32px;color:var(--violett)}  /* Debatti gross */
+
+/* Violette Trennlinie */
+.hr{height:2px;background:var(--violett);opacity:.85;margin:10px 0 24px;border-radius:2px}
+
+/* Karten (weisse Boxen) */
 .card{
-  background:linear-gradient(180deg,#1B1422 0%, #100C14 100%);
-  border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  background:var(--white);
+  border:1px solid #F0E6DD;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:var(--shadow);
 }
-
-/* Buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:14px 18px;border-radius:12px;border:1px solid transparent;
-  font-weight:800;letter-spacing:.3px;cursor:pointer;user-select:none;
-  transition:transform .05s ease,filter .15s ease;
-}
-.btn:active{transform:translateY(1px)}
-.btn-gold{background:var(--gold);color:#1B1422}
-.btn-gold:hover{filter:brightness(1.05)}
-.btn-vi{background:var(--violett);color:var(--white)}
-.btn-vi:hover{filter:brightness(1.06)}
-.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--line)}
-.btn-ghost:hover{border-color:var(--violett)}
-
-/* Inputs */
-input,select,textarea{
-  background:#0f1320;color:var(--white);
-  border:1px solid var(--line);border-radius:10px;padding:12px;outline:none;width:100%;
-}
-input:focus,select:focus,textarea:focus{border-color:var(--violett);box-shadow:0 0 0 3px rgba(104,16,136,.3)}
-
-/* Trainings-UI */
-.headerline{height:2px;background:linear-gradient(90deg,var(--gold),transparent 40%);margin:8px 0 20px}
-.toggle{display:flex;gap:10px}
-.toggle .opt{
-  flex:1;text-align:center;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
-  cursor:pointer;user-select:none;color:var(--white)
-}
-.toggle .opt.active{background:rgba(104,16,136,.25);border-color:var(--violett);color:var(--gold)}
-.counter{border:1px solid var(--gold);border-radius:12px;padding:10px;text-align:center;margin-top:10px;color:var(--gold)}
-.section-title{color:var(--gold);font-weight:800;margin:14px 0 8px}
 
 /* Grids */
 .row{display:grid;gap:16px}
@@ -67,17 +45,62 @@ input:focus,select:focus,textarea:focus{border-color:var(--violett);box-shadow:0
 .row.cols-2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:900px){.row.cols-3,.row.cols-2{grid-template-columns:1fr}}
 
-.tag{background:#1e2440;border:1px solid #2b3358;color:#e4e6ff;border-radius:999px;padding:5px 10px;font-size:12px}
-.lead{color:var(--muted);margin:0 0 14px}
+/* Typo */
+.h1{font-size:46px;line-height:1.1;font-weight:900;margin:0 0 10px;color:var(--violett)}
+.h2{font-size:22px;font-weight:800;margin:0 0 8px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--violett)}
+.lead{color:var(--graphit);opacity:.85;margin:0 0 12px}
+
+/* Buttons (weiss, Kontur violett; Primär invertiert auf Gold) */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;border-radius:12px;border:2px solid var(--violett);
+  background:var(--white);color:var(--violett);
+  font-weight:800;cursor:pointer;user-select:none;transition:transform .05s ease,filter .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn:hover{filter:brightness(1.02)}
+.btn-primary{background:var(--violett);color:#fff;border-color:var(--violett)}  /* z.B. „Jetzt bezahlen", „Sparring starten" */
+.btn-ghost{background:transparent;color:var(--violett);border-color:var(--violett)}
+
+/* Inputs */
+input,select,textarea{
+  width:100%;padding:12px 12px;border-radius:10px;
+  border:1.5px solid #E7DBC9;background:#FFF;color:var(--graphit);outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--violett); box-shadow:0 0 0 3px rgba(104,16,136,.18);
+}
+
+/* Trainings-UI (helle Variante) */
+.section-title{color:var(--violett);font-weight:900;margin:10px 0 8px}
+.panel{background:var(--white);border:1px solid #F0E6DD;border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.headerline{height:2px;background:var(--violett);margin:8px 0 16px;border-radius:2px}
+.toggle{display:flex;gap:10px}
+.toggle .opt{
+  flex:1;text-align:center;padding:10px 12px;border-radius:10px;
+  border:1.5px solid #E7DBC9;background:#FFF;color:var(--graphit);cursor:pointer;
+}
+.toggle .opt.active{
+  border-color:var(--violett); color:#fff; background:var(--violett);
+}
+.counter{
+  border:2px solid var(--violett);border-radius:12px;padding:10px;text-align:center;margin-top:10px;color:var(--violett);font-weight:800
+}
+
+/* Footer / Kleingedrucktes */
+footer{margin:28px 0 14px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;color:var(--graphit);opacity:.8}
+footer a{color:var(--violett);text-decoration:none}
+footer a:hover{text-decoration:underline}
 
 /* Content boxes */
 .content-box{
-  background:#0f1320;
-  border:1px solid var(--line);
+  background:var(--white);
+  border:1px solid #F0E6DD;
   border-radius:10px;
   padding:16px;
   min-height:80px;
-  color:var(--white);
+  color:var(--graphit);
   line-height:1.6;
 }
 .content-box .placeholder{
@@ -88,7 +111,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--violett);box-shadow:0
 .feedback-content{white-space:pre-wrap}
 
 /* Headings */
-h3{color:var(--white);font-weight:700;margin:0 0 12px;font-size:1.1rem}
+h3{color:var(--violett);font-weight:700;margin:0 0 12px;font-size:1.1rem}
 
 /* Buttons in cards */
 .card .btn{width:100%;margin-top:12px}
@@ -99,7 +122,7 @@ h3{color:var(--white);font-weight:700;margin:0 0 12px;font-size:1.1rem}
 #recording-indicator{
   display:none;
   margin-top:16px;
-  color:#ff4444;
+  color:#D32F2F;
   font-weight:700;
   text-align:center;
 }
@@ -107,7 +130,7 @@ h3{color:var(--white);font-weight:700;margin:0 0 12px;font-size:1.1rem}
   display:inline-block;
   width:10px;
   height:10px;
-  background:#ff4444;
+  background:#D32F2F;
   border-radius:50%;
   margin-right:8px;
   animation:pulse 1.5s infinite;
@@ -120,7 +143,7 @@ h3{color:var(--white);font-weight:700;margin:0 0 12px;font-size:1.1rem}
 /* Error and loading */
 .error-box{
   display:none;
-  background:#ff4444;
+  background:#D32F2F;
   color:#fff;
   padding:16px;
   border-radius:10px;
@@ -130,19 +153,19 @@ h3{color:var(--white);font-weight:700;margin:0 0 12px;font-size:1.1rem}
 }
 .loading-box{
   display:none;
-  background:var(--card);
+  background:var(--white);
   border:2px solid var(--violett);
   border-radius:10px;
   padding:20px;
   margin-bottom:20px;
   text-align:center;
 }
-.loading-box span{color:var(--gold);font-weight:700}
+.loading-box span{color:var(--violett);font-weight:700}
 .spinner{
   width:30px;
   height:30px;
-  border:4px solid var(--line);
-  border-top-color:var(--gold);
+  border:4px solid #E3D7CB;
+  border-top-color:var(--violett);
   border-radius:50%;
   margin:0 auto 12px;
   animation:spin 1s linear infinite;

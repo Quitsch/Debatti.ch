@@ -1,0 +1,96 @@
+Stelle die Sprache auf Deutsch. Ersetze die komplette Datei static/css/style.css durch den folgenden Inhalt. Farben sind verbindlich: --gold:#CEAF94, --violett:#681088, --white:#FFFFFF, Text --graphit:#121212. Kein dunkler Hintergrund, keine anderen Paletten.
+
+:root{
+  --gold:#CEAF94;      /* Seitenhintergrund */
+  --violett:#681088;   /* Akzent (Titel, Linien, Aktives) */
+  --white:#FFFFFF;     /* Boxen, Buttons */
+  --graphit:#121212;   /* Text */
+  --muted:#4A4A4A;     /* Sekundärtext */
+  --line:#E3D7CB;      /* feine Linien auf Gold */
+  --shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+  color:var(--graphit);
+  background:var(--gold);          /* WICHTIG: Gold als Seitenhintergrund */
+}
+
+/* Container */
+.wrap{max-width:1100px;margin:0 auto;padding:28px}
+
+/* Header / Marke */
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--graphit)}
+.brand .logo{width:32px;height:32px;background:url('/static/favicon32.png') center/contain no-repeat}
+.brand .word{font-weight:900;letter-spacing:.2px;font-size:32px;color:var(--violett)}  /* Debatti gross */
+
+/* Violette Trennlinie */
+.hr{height:2px;background:var(--violett);opacity:.85;margin:10px 0 24px;border-radius:2px}
+
+/* Karten (weisse Boxen) */
+.card{
+  background:var(--white);
+  border:1px solid #F0E6DD;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+/* Grids */
+.row{display:grid;gap:16px}
+.row.cols-3{grid-template-columns:repeat(3,1fr)}
+.row.cols-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.row.cols-3,.row.cols-2{grid-template-columns:1fr}}
+
+/* Typo */
+.h1{font-size:46px;line-height:1.1;font-weight:900;margin:0 0 10px;color:var(--violett)}
+.h2{font-size:22px;font-weight:800;margin:0 0 8px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--violett)}
+.lead{color:var(--graphit);opacity:.85;margin:0 0 12px}
+
+/* Buttons (weiss, Kontur violett; Primär invertiert auf Gold) */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;border-radius:12px;border:2px solid var(--violett);
+  background:var(--white);color:var(--violett);
+  font-weight:800;cursor:pointer;user-select:none;transition:transform .05s ease,filter .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn:hover{filter:brightness(1.02)}
+.btn-primary{background:var(--violett);color:#fff;border-color:var(--violett)}  /* z.B. „Jetzt bezahlen“, „Sparring starten“ */
+.btn-ghost{background:transparent;color:var(--violett);border-color:var(--violett)}
+
+/* Inputs */
+input,select,textarea{
+  width:100%;padding:12px 12px;border-radius:10px;
+  border:1.5px solid #E7DBC9;background:#FFF;color:var(--graphit);outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--violett); box-shadow:0 0 0 3px rgba(104,16,136,.18);
+}
+
+/* Trainings-UI (helle Variante) */
+.section-title{color:var(--violett);font-weight:900;margin:10px 0 8px}
+.panel{background:var(--white);border:1px solid #F0E6DD;border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.headerline{height:2px;background:var(--violett);margin:8px 0 16px;border-radius:2px}
+.toggle{display:flex;gap:10px}
+.toggle .opt{
+  flex:1;text-align:center;padding:10px 12px;border-radius:10px;
+  border:1.5px solid #E7DBC9;background:#FFF;color:var(--graphit);cursor:pointer;
+}
+.toggle .opt.active{
+  border-color:var(--violett); color:#fff; background:var(--violett);
+}
+.counter{
+  border:2px solid var(--violett);border-radius:12px;padding:10px;text-align:center;margin-top:10px;color:var(--violett);font-weight:800
+}
+
+/* Footer / Kleingedrucktes */
+footer{margin:28px 0 14px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;color:var(--graphit);opacity:.8}
+footer a{color:var(--violett);text-decoration:none}
+footer a:hover{text-decoration:underline}
