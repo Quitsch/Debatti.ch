@@ -20,7 +20,7 @@ const errorMessage = document.getElementById('error-message');
 const loading = document.getElementById('loading');
 const modeSelect = document.getElementById('mode');
 const currentRoundDisplay = document.getElementById('current-round');
-const difficultyButtons = document.querySelectorAll('.difficulty-btn');
+const difficultyButtons = document.querySelectorAll('.opt');
 
 async function initSession() {
     try {
@@ -40,18 +40,18 @@ async function initSession() {
 
 function showError(message) {
     errorMessage.textContent = message;
-    errorMessage.classList.remove('hidden');
+    errorMessage.style.display = 'block';
     setTimeout(() => {
-        errorMessage.classList.add('hidden');
+        errorMessage.style.display = 'none';
     }, 5000);
 }
 
 function showLoading() {
-    loading.classList.remove('hidden');
+    loading.style.display = 'block';
 }
 
 function hideLoading() {
-    loading.classList.add('hidden');
+    loading.style.display = 'none';
 }
 
 difficultyButtons.forEach(btn => {
@@ -99,7 +99,7 @@ recordBtn.addEventListener('click', async () => {
         mediaRecorder.start();
         recordBtn.disabled = true;
         stopBtn.disabled = false;
-        recordingIndicator.classList.remove('hidden');
+        recordingIndicator.style.display = 'block';
 
     } catch (error) {
         showError('Fehler beim Zugriff auf Mikrofon: ' + error.message);
@@ -111,7 +111,7 @@ stopBtn.addEventListener('click', () => {
         mediaRecorder.stop();
         recordBtn.disabled = false;
         stopBtn.disabled = true;
-        recordingIndicator.classList.add('hidden');
+        recordingIndicator.style.display = 'none';
     }
 });
 
@@ -163,10 +163,10 @@ async function processAudio(blob) {
         const replyData = await replyResponse.json();
 
         responseText.textContent = replyData.response;
-        responseSection.classList.remove('hidden');
+        responseSection.style.display = 'block';
 
         feedbackText.textContent = replyData.feedback;
-        feedbackSection.classList.remove('hidden');
+        feedbackSection.style.display = 'block';
 
         currentRound = replyData.round;
         currentRoundDisplay.textContent = currentRound;

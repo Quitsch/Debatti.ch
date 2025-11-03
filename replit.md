@@ -4,11 +4,15 @@
 Debatti.ch ist eine Flask-basierte Web-App für Sprach-Sparring im Bereich Verhandlung und Verkauf. Die Plattform ermöglicht Einzelpersonen das Training von schwierigen Gesprächssituationen mit einem KI-Sparringspartner.
 
 ## Letzte Änderungen
+- **03.11.2025**: Design-Update mit neuen Farben
+  - Neue Farbpalette: Gold #CEAF94, Violett #681088, Weiss #F5F7FA
+  - Modernes Gradient-Design mit professionellem Look
+  - Schwert-Logo als Favicon
+  - XSS-Sicherheit und Backend-Validierung verbessert
 - **03.11.2025**: Initiales MVP erstellt
   - Flask-Backend mit OpenAI-Integration (Whisper, GPT-4, TTS)
   - Browser-basierte Audio-Aufnahme mit MediaRecorder
   - Session-Management mit 10-Runden-Limit
-  - Minimalistisches UI mit dunklem Theme (Gold #FFB800, Graphit #121212)
   - Export-Funktion für Transkripte
   - JSON-Logging mit MESZ-Zeitstempel
 
@@ -24,8 +28,9 @@ Debatti.ch ist eine Flask-basierte Web-App für Sprach-Sparring im Bereich Verha
 
 ### Frontend
 - **templates/index.html**: Single-Page-Anwendung
-- **static/css/style.css**: Dunkles Theme mit Gold-Akzenten
+- **static/css/style.css**: Modernes dunkles Design (Gold #CEAF94, Violett #681088, Weiss #F5F7FA)
 - **static/js/app.js**: MediaRecorder-Integration, Session-Management
+- **static/favicon32.png**: Schwert-Logo
 
 ### Datenstruktur
 - **sessions.json**: Session-Speicherung mit Transkripten, Feedback und Logs
