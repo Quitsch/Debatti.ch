@@ -5,8 +5,8 @@ let currentRound = 0;
 let currentDifficulty = 2;
 let audioBlob = null;
 
-const recordBtn = document.getElementById('record-btn');
-const stopBtn = document.getElementById('stop-btn');
+const recordBtn = document.getElementById('btnRecord');
+const stopBtn = document.getElementById('btnStop');
 const recordingIndicator = document.getElementById('recording-indicator');
 const transcriptArea = document.getElementById('transcript-area');
 const responseSection = document.getElementById('response-section');
