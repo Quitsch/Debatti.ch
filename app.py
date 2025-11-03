@@ -90,7 +90,16 @@ def reply():
     session_id = data.get('session_id')
     user_text = data.get('text')
     mode = data.get('mode', 'verhandlung')
-    difficulty = int(data.get('difficulty', 2))
+    
+    if mode not in ['verhandlung', 'verkauf']:
+        return jsonify({"error": "Ungültiger Trainingsmodus"}), 400
+    
+    try:
+        difficulty = int(data.get('difficulty', 2))
+        if difficulty not in [1, 2, 3]:
+            return jsonify({"error": "Ungültiger Härtegrad (1-3)"}), 400
+    except (ValueError, TypeError):
+        return jsonify({"error": "Ungültiger Härtegrad"}), 400
     
     sessions = load_sessions()
     if session_id not in sessions:

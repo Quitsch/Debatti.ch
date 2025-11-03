@@ -134,7 +134,13 @@ async function processAudio(blob) {
         const uploadData = await uploadResponse.json();
         const transcript = uploadData.transcript;
 
-        transcriptArea.innerHTML = `<p><strong>Sie:</strong> ${transcript}</p>`;
+        transcriptArea.innerHTML = '';
+        const p = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = 'Sie: ';
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(transcript));
+        transcriptArea.appendChild(p);
 
         const replyResponse = await fetch('/api/reply', {
             method: 'POST',
