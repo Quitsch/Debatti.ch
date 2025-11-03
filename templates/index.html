@@ -9,79 +9,62 @@
 </head>
 <body>
     <div class="wrap">
-        <a class="brand" href="/">
-            <div class="logo" aria-hidden="true"></div>
-            <div class="word">Debatti.ch</div>
-        </a>
+        <header>
+            <a class="brand" href="/">
+                <div class="logo"></div>
+                <div class="word">Debatti.ch</div>
+            </a>
+        </header>
         <div class="hr"></div>
 
-        <p class="lead">Sprach-Sparring für Verhandlung & Verkauf</p>
+        <div class="panel">
+            <div class="section-title">Trainingsmodus</div>
+            <select id="mode">
+                <option value="verhandlung">Verhandeln in schwierigen Situationen</option>
+                <option value="verkauf">Verkaufen hochwertiger Produkte</option>
+            </select>
 
-        <div class="card">
-            <div>
-                <label class="section-title">Trainingsmodus</label>
-                <select id="mode">
-                    <option value="verhandlung">Verhandeln in schwierigen Situationen</option>
-                    <option value="verkauf">Verkaufen hochwertiger Produkte</option>
-                </select>
+            <div class="section-title">Härtegrad</div>
+            <div class="toggle">
+                <div class="opt" data-level="1">1 - Fair</div>
+                <div class="opt active" data-level="2">2 - Hart</div>
+                <div class="opt" data-level="3">3 - Sehr Hart</div>
             </div>
 
-            <div>
-                <label class="section-title">Härtegrad</label>
-                <div class="toggle">
-                    <div class="opt" data-level="1">1 - Fair</div>
-                    <div class="opt active" data-level="2">2 - Hart</div>
-                    <div class="opt" data-level="3">3 - Sehr Hart</div>
-                </div>
-            </div>
-
-            <div class="counter">
-                Runde <strong id="current-round">0</strong> / 10
-            </div>
+            <div class="counter">Runde <strong id="current-round">0</strong> / 10</div>
         </div>
 
-        <div class="card">
-            <button id="record-btn" class="btn btn-primary">
-                🎙️ Aufnahme starten
-            </button>
+        <div class="panel" style="margin-top:14px">
+            <button class="btn btn-primary" id="record-btn">🎙️ Aufnahme starten</button>
+            <button class="btn" id="stop-btn" disabled>⏹️ Stopp</button>
             
-            <button id="stop-btn" class="btn btn-ghost" disabled>
-                ⏹️ Stopp
-            </button>
-
             <div id="recording-indicator" class="hidden">
                 <span class="pulse"></span>
                 Aufnahme läuft...
             </div>
         </div>
 
-        <div class="card">
-            <h3>Transkript</h3>
-            <div id="transcript-area" class="content-box">
-                <p class="placeholder">Ihr Transkript erscheint hier...</p>
-            </div>
+        <div class="panel" style="margin-top:14px">
+            <div class="section-title">Transkript</div>
+            <textarea id="transcript-area" rows="6" placeholder="Ihr Transkript erscheint hier…" readonly></textarea>
         </div>
 
-        <div id="response-section" class="card hidden">
-            <h3>Sparringspartner</h3>
-            <div id="response-text" class="content-box"></div>
+        <div id="response-section" class="panel hidden" style="margin-top:14px">
+            <div class="section-title">Sparringspartner</div>
+            <textarea id="response-text" rows="6" readonly></textarea>
             
-            <button id="play-audio-btn" class="btn btn-primary">
-                ▶️ Abspielen
-            </button>
+            <button class="btn btn-primary" id="play-audio-btn" style="margin-top:10px">▶️ Abspielen</button>
             
             <audio id="audio-player"></audio>
         </div>
 
-        <div id="feedback-section" class="card hidden">
-            <h3>Feedback</h3>
-            <div id="feedback-text" class="content-box feedback-content"></div>
+        <div id="feedback-section" class="panel hidden" style="margin-top:14px">
+            <div class="section-title">Feedback</div>
+            <textarea id="feedback-text" class="feedback-content" rows="8" readonly></textarea>
         </div>
 
-        <div class="card">
-            <button id="export-btn" class="btn btn-primary" disabled>
-                📥 Transkript exportieren (.txt)
-            </button>
+        <div class="panel" style="margin-top:14px">
+            <button class="btn btn-primary" id="export-btn" disabled>📥 Transkript exportieren (.txt)</button>
         </div>
 
         <div id="error-message" class="error-box hidden"></div>

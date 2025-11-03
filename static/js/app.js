@@ -134,13 +134,7 @@ async function processAudio(blob) {
         const uploadData = await uploadResponse.json();
         const transcript = uploadData.transcript;
 
-        transcriptArea.innerHTML = '';
-        const p = document.createElement('p');
-        const strong = document.createElement('strong');
-        strong.textContent = 'Sie: ';
-        p.appendChild(strong);
-        p.appendChild(document.createTextNode(transcript));
-        transcriptArea.appendChild(p);
+        transcriptArea.value = 'Sie: ' + transcript;
 
         const replyResponse = await fetch('/api/reply', {
             method: 'POST',
@@ -162,10 +156,10 @@ async function processAudio(blob) {
 
         const replyData = await replyResponse.json();
 
-        responseText.textContent = replyData.response;
+        responseText.value = replyData.response;
         responseSection.classList.remove('hidden');
 
-        feedbackText.textContent = replyData.feedback;
+        feedbackText.value = replyData.feedback;
         feedbackSection.classList.remove('hidden');
 
         currentRound = replyData.round;
