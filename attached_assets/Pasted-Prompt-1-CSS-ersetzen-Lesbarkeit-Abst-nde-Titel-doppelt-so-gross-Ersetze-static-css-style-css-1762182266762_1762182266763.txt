@@ -1,0 +1,120 @@
+Prompt 1 — CSS ersetzen (Lesbarkeit, Abstände, Titel doppelt so gross)
+
+Ersetze static/css/style.css vollständig mit folgendem Inhalt. Farben verbindlich: Gold #CEAF94, Violett #681088, Weiss #FFFFFF. Fokus: bessere Lesbarkeit (Letter-Spacing), kräftige Rahmen, grössere Titel, klarere Buttons, vertikale Anordnung Aufnahme/Stopp.
+
+:root{
+  --gold:#CEAF94;      /* Seitenhintergrund */
+  --violett:#681088;   /* Akzent */
+  --white:#FFFFFF;     /* Boxen/Buttons */
+  --graphit:#121212;   /* Text */
+  --muted:#4A4A4A;     /* Sekundärtext */
+  --line:#E3D7CB;      /* feine Linien auf Gold */
+  --shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+  color:var(--graphit);
+  background:var(--gold);
+  letter-spacing:0.015em;              /* Grund-Letterspacing */
+}
+
+/* Container */
+.wrap{max-width:1100px;margin:0 auto;padding:28px}
+
+/* Header / Marke */
+header{display:flex;align-items:flex-start;justify-content:space-between;margin:6px 0 8px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--graphit)}
+.brand .logo{width:40px;height:40px;background:url('/static/favicon32.png') center/contain no-repeat}
+.brand .word{
+  font-weight:900; letter-spacing:.015em;
+  font-size:64px; line-height:1; color:var(--violett);   /* doppelt so gross */
+}
+.tagline{
+  margin-top:6px; font-size:18px; color:var(--graphit); opacity:.9;
+}
+
+/* Violette Trennlinie */
+.hr{height:2px;background:var(--violett);opacity:.9;margin:12px 0 22px;border-radius:2px}
+
+/* Karten / Panels */
+.card,.panel{
+  background:var(--white);
+  border:2px solid #DCCAB8;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+/* Typo */
+.h2{font-size:22px;font-weight:800;margin:0 0 8px;letter-spacing:.02em}
+.lead{color:var(--graphit);opacity:.9;margin:0 0 10px}
+
+/* Counter & Rahmen-Optik wie gewünscht */
+.counter{
+  display:flex; align-items:center; justify-content:center;
+  border:3px solid var(--violett);
+  border-radius:14px; padding:12px 14px;
+  color:var(--violett); font-weight:900; letter-spacing:.03em;
+  background:#fff;
+}
+
+/* Toggle (Härtegrad) */
+.toggle{display:flex;gap:12px}
+.toggle .opt{
+  flex:1; text-align:center; padding:12px 12px; border-radius:12px;
+  border:2px solid #DCCAB8; background:#fff; color:var(--graphit); cursor:pointer;
+  font-weight:700; letter-spacing:.02em;
+}
+.toggle .opt.active{
+  border-color:var(--violett); background:var(--violett); color:#fff;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 18px; border-radius:12px; border:2px solid var(--violett);
+  background:#fff; color:var(--violett);
+  font-weight:900; letter-spacing:.03em; cursor:pointer; user-select:none;
+  transition:transform .05s ease, filter .15s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn:hover{filter:brightness(1.02)}
+.btn-primary{background:var(--violett); color:#fff}
+.btn-ghost{background:transparent; color:var(--violett)}
+
+/* Aufnahmebereich: vertikal, mittig, kompakter Primary */
+.record-stack{
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+#btnRecord{
+  min-width:260px;                 /* kürzer als vorher, klarer Button */
+  justify-content:center;
+}
+#btnStop{
+  min-width:220px;
+}
+
+/* Inputs */
+input,select,textarea{
+  width:100%; padding:12px 12px; border-radius:10px;
+  border:2px solid #E7DBC9; background:#FFF; color:var(--graphit); outline:none;
+  letter-spacing:.02em;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--violett); box-shadow:0 0 0 3px rgba(104,16,136,.18);
+}
+
+/* Grids */
+.row{display:grid;gap:16px}
+.row.cols-3{grid-template-columns:repeat(3,1fr)}
+.row.cols-2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.row.cols-3,.row.cols-2{grid-template-columns:1fr}}
+
+footer{margin:28px 0 14px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;color:var(--graphit);opacity:.85}
+footer a{color:var(--violett);text-decoration:none}
+footer a:hover{text-decoration:underline}
