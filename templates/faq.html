@@ -1,267 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de-CH">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FAQ - Debatti.ch</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon32.png">
-    <link rel="stylesheet" href="/static/css/style.css">
-    <style>
-        .faq-search {
-            margin-bottom: 24px;
-        }
-        .faq-item {
-            margin-bottom: 12px;
-        }
-        .faq-question {
-            background: var(--white);
-            border: 2px solid #DCCAB8;
-            border-radius: 12px;
-            padding: 16px 20px;
-            cursor: pointer;
-            font-weight: 700;
-            color: var(--graphit);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: border-color 0.2s;
-        }
-        .faq-question:hover {
-            border-color: var(--violett);
-        }
-        .faq-question.active {
-            border-color: var(--violett);
-            color: var(--violett);
-        }
-        .faq-arrow {
-            font-size: 20px;
-            transition: transform 0.3s;
-        }
-        .faq-question.active .faq-arrow {
-            transform: rotate(180deg);
-        }
-        .faq-answer {
-            display: none;
-            background: var(--white);
-            border: 2px solid #E7DBC9;
-            border-top: none;
-            border-radius: 0 0 12px 12px;
-            padding: 16px 20px;
-            margin-top: -12px;
-        }
-        .faq-answer.active {
-            display: block;
-        }
-        .faq-item.hidden {
-            display: none;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ – Debatti.ch</title>
+<meta name="description" content="Antworten zu Debatti.ch: Runden, Zügen, Preisen, Technik, Datenschutz und Support.">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon32.png">
+<link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-    <div class="wrap">
-        <header>
-            <a class="brand" href="/">
-                <div class="logo"></div>
-                <div class="word">Debatti.ch</div>
-            </a>
-            <div class="tagline">Sprich klüger. Verhandle härter.</div>
-        </header>
-        <div class="hr"></div>
+<div class="wrap">
+    <header>
+        <a class="brand" href="/">
+            <div class="logo"></div>
+            <div class="word">Debatti.ch</div>
+        </a>
+        <div class="tagline">Sprich klüger. Verhandle härter.</div>
+    </header>
+    <div class="hr"></div>
 
-        <div class="panel">
-            <h1 class="h1">Häufig gestellte Fragen (FAQ)</h1>
-            <p class="lead">Finden Sie schnell Antworten zu Debatti.ch</p>
-        </div>
-
-        <!-- Suchfeld -->
-        <div class="faq-search mt-14">
-            <input type="text" id="faq-search-input" placeholder="Frage suchen..." style="width:100%">
-        </div>
-
-        <!-- FAQ Items -->
-        <div id="faq-container">
-            <div class="faq-item" data-keywords="zahlung preis kosten chf stripe bezahlen">
-                <div class="faq-question">
-                    <span>Was kostet Debatti.ch?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Das Preismodell wird aktuell finalisiert. Geplant ist eine Einmalzahlung für einen Zugangscode, der Ihnen unbegrenzten Zugang zu allen Trainingsmodi und Härtegraden ermöglicht. Keine Registrierungspflicht.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="code zugangscode einlösen aktivieren guthaben">
-                <div class="faq-question">
-                    <span>Wie funktioniert der Zugangscode?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Nach der Zahlung erhalten Sie einen Zugangscode per E-Mail. Diesen Code geben Sie auf der Startseite im Feld "Code einlösen" ein. Das Guthaben wird sofort aktiviert und Sie können mit dem Training starten.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="training runden züge ablauf funktionsweise">
-                <div class="faq-question">
-                    <span>Wie funktioniert das Training?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Sie wählen einen Trainingsmodus (Verhandlung oder Verkauf) und einen Härtegrad (1-3). Dann sprechen Sie direkt ins Mikrofon. Whisper transkribiert Ihre Aussage, GPT-4 generiert eine passende Gegenantwort, und Sie erhalten konkrete Verbesserungsvorschläge. Eine Runde besteht aus 10 Zügen, wobei der Kontext erhalten bleibt.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="modi trainingsmodus verhandlung verkauf unterschied">
-                <div class="faq-question">
-                    <span>Welche Trainingsmodi gibt es?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p><strong>Verhandeln in schwierigen Situationen:</strong> Die KI stellt Gegenfragen, zeigt Widerstand und nimmt harte Positionen ein. Sie üben, bei Konflikten klar zu bleiben und sich durchzusetzen.</p>
-                    <p style="margin-top:12px"><strong>Verkaufen hochwertiger Produkte:</strong> Die KI agiert als kritischer Käufer mit Einwänden und Skepsis. Sie trainieren, Mehrwert zu kommunizieren und zu überzeugen.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="härtegrad schwierigkeit niveau stufe">
-                <div class="faq-question">
-                    <span>Was bedeuten die Härtegrade?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p><strong>1 - Fair:</strong> Die KI ist bestimmt, aber fair. Gezielte Gegenfragen, sachlich und direkt.</p>
-                    <p style="margin-top:8px"><strong>2 - Hart:</strong> Die KI gibt nicht leicht nach. Kritische Gegenfragen, deutlicher Widerstand.</p>
-                    <p style="margin-top:8px"><strong>3 - Sehr Hart:</strong> Die KI ist anspruchsvoll und kompromisslos. Bohrende Fragen, keine schwachen Argumente akzeptiert.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="feedback verbesserung tipps impulse">
-                <div class="faq-question">
-                    <span>Welches Feedback erhalte ich?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Nach jedem Zug erhalten Sie 2–3 präzise Verbesserungsimpulse. Die KI analysiert Ihre Aussage und gibt konkrete, umsetzbare Tipps – keine Floskeln, sondern direkte Hinweise zur Optimierung Ihrer Argumentation.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="export download speichern transkript">
-                <div class="faq-question">
-                    <span>Kann ich meine Transkripte exportieren?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Ja, Sie können Ihre Trainings-Sessions als .txt-Datei exportieren. Der Export enthält alle Ihre Aussagen, die KI-Antworten und das Feedback.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="registrierung account anmeldung pflicht">
-                <div class="faq-question">
-                    <span>Muss ich mich registrieren?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Nein, eine Registrierung ist nicht zwingend erforderlich. Sie können direkt mit einem Zugangscode starten. Für erweiterte Funktionen (z.B. Speicherung über Sitzungen hinweg) wird später ein optionales Login angeboten.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="mikrofon aufnahme browser erlaubnis">
-                <div class="faq-question">
-                    <span>Welche Browser-Berechtigungen benötige ich?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Debatti.ch benötigt Zugriff auf Ihr Mikrofon für die Voice-Aufnahme. Beim ersten Mal wird Ihr Browser Sie um Erlaubnis fragen. Wir empfehlen Chrome, Firefox oder Safari für optimale Kompatibilität.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="datenschutz daten speicherung sicherheit">
-                <div class="faq-question">
-                    <span>Wie sicher sind meine Daten?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Ihre Audio-Aufnahmen werden über HTTPS übertragen und nur für die Transkription verwendet. Transkripte und Feedback werden temporär in Ihrer Session gespeichert. Details finden Sie in unserer <a href="/datenschutz" style="color:var(--violett);font-weight:700">Datenschutzerklärung</a>.</p>
-                </div>
-            </div>
-
-            <div class="faq-item" data-keywords="technische probleme fehler browser mikrofon">
-                <div class="faq-question">
-                    <span>Was tun bei technischen Problemen?</span>
-                    <span class="faq-arrow">▼</span>
-                </div>
-                <div class="faq-answer">
-                    <p>Prüfen Sie zunächst, ob Ihr Browser Zugriff auf das Mikrofon hat. Aktualisieren Sie die Seite und versuchen Sie es erneut. Bei anhaltenden Problemen kontaktieren Sie uns unter <a href="mailto:koni@knbs.ch" style="color:var(--violett);font-weight:700">koni@knbs.ch</a>.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="panel mt-28">
-            <h2 class="h2">Frage nicht gefunden?</h2>
-            <p class="lead">Kontaktieren Sie uns direkt: <a href="mailto:koni@knbs.ch" style="color:var(--violett);font-weight:700">koni@knbs.ch</a></p>
-        </div>
-
-        <div style="margin-top:24px;text-align:center">
-            <a class="btn btn-primary" href="/">← Zurück zur Startseite</a>
+    <!-- HERO -->
+    <div class="card faq-hero">
+        <div class="h1">Häufige Fragen</div>
+        <p class="faq-kicker">Kurz, klar, ohne Floskeln. Wenn etwas fehlt: <a href="mailto:koni@knbs.ch" style="color:var(--violett);font-weight:700">koni@knbs.ch</a></p>
+        <div class="faq-search">
+            <input id="faqSearch" placeholder="Suchen: Runden, Züge, Preis, Technik, Datenschutz …">
+            <button class="btn" id="faqClear">Zurücksetzen</button>
         </div>
     </div>
 
-    <footer>
-        <div class="footer-nav">
-            <a href="/">Home</a>
-            <span>|</span>
-            <a href="/sparring">Sparring</a>
-            <span>|</span>
-            <a href="/faq">FAQ</a>
-            <span>|</span>
-            <a href="/impressum">Impressum</a>
-            <span>|</span>
-            <a href="/datenschutz">Datenschutz</a>
-            <span>|</span>
-            <a href="/sitemap">Sitemap</a>
-        </div>
-        <div class="footer-info">
-            <p>Zahlungsabwicklung über Stripe</p>
-            <p>© 2025 Debatti.ch · knbs Strittmatter · UID CHE-116.056.863 · Bifangstrasse 46, CH-5430 Wettingen · koni@knbs.ch</p>
-        </div>
-    </footer>
+    <!-- LISTE -->
+    <div id="faqList" class="faq-list">
+        {{ faq_items | safe }}
+    </div>
+</div>
 
-    <script>
-        // Accordion functionality
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.addEventListener('click', function() {
-                const answer = this.nextElementSibling;
-                const isActive = this.classList.contains('active');
-                
-                // Close all other items
-                document.querySelectorAll('.faq-question').forEach(q => {
-                    q.classList.remove('active');
-                    q.nextElementSibling.classList.remove('active');
-                });
-                
-                // Toggle current item
-                if (!isActive) {
-                    this.classList.add('active');
-                    answer.classList.add('active');
-                }
-            });
-        });
+<footer>
+    <div class="footer-nav">
+        <a href="/">Home</a>
+        <span>|</span>
+        <a href="/sparring">Sparring</a>
+        <span>|</span>
+        <a href="/faq">FAQ</a>
+        <span>|</span>
+        <a href="/impressum">Impressum</a>
+        <span>|</span>
+        <a href="/datenschutz">Datenschutz</a>
+        <span>|</span>
+        <a href="/sitemap">Sitemap</a>
+    </div>
+    <div class="footer-info">
+        <p>Zahlungsabwicklung über Stripe</p>
+        <p>© <span id="y"></span> Debatti.ch · knbs Strittmatter · UID CHE-116.056.863 · Bifangstrasse 46, CH-5430 Wettingen · <a href="mailto:koni@knbs.ch" style="color:inherit">koni@knbs.ch</a></p>
+    </div>
+</footer>
 
-        // Search functionality
-        const searchInput = document.getElementById('faq-search-input');
-        searchInput.addEventListener('input', function() {
-            const searchTerm = this.value.toLowerCase();
-            const faqItems = document.querySelectorAll('.faq-item');
-            
-            faqItems.forEach(item => {
-                const keywords = item.getAttribute('data-keywords');
-                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
-                
-                if (searchTerm === '' || keywords.includes(searchTerm) || question.includes(searchTerm)) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
-            });
-        });
-    </script>
+<script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+
+<script>
+(function(){
+  const q = document.getElementById('faqSearch');
+  const c = document.getElementById('faqClear');
+  const list = document.getElementById('faqList');
+  c.addEventListener('click', ()=>{ q.value=''; filter(''); q.focus() });
+  q.addEventListener('input', ()=> filter(q.value));
+
+  function filter(text){
+    const t = text.trim().toLowerCase();
+    for(const item of list.querySelectorAll('.faq-item')){
+      const hay = item.getAttribute('data-hay') || '';
+      item.style.display = hay.includes(t) ? '' : 'none';
+    }
+  }
+
+  // Toggle
+  list.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.faq-q'); if(!btn) return;
+    const it = btn.closest('.faq-item'); it.classList.toggle('open');
+    history.replaceState(null,'', '#'+it.id);
+  });
+
+  // Deeplink: /faq#preise
+  if(location.hash){
+    const target = document.querySelector(location.hash);
+    if(target){ target.classList.add('open'); target.scrollIntoView({behavior:'smooth',block:'start'}) }
+  }
+})();
+</script>
 </body>
 </html>

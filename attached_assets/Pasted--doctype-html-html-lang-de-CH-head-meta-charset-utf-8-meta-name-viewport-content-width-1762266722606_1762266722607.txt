@@ -1,0 +1,85 @@
+<!doctype html><html lang="de-CH"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ – Debatti.ch</title>
+<meta name="description" content="Antworten zu Debatti.ch: Runden, Zügen, Preisen, Technik, Datenschutz und Support.">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon32.png">
+<link rel="stylesheet" href="/static/css/style.css">
+</head><body>
+<header class="wrap">
+  <a class="brand" href="/"><div class="logo"></div><div class="word">Debatti.ch</div></a>
+</header>
+
+<nav class="topnav wrap">
+  <a href="/">Home</a><span class="sep">|</span>
+  <a href="/module">Modul-Übersicht</a><span class="sep">|</span>
+  <a href="/faq">FAQ</a><span class="sep">|</span>
+  <a href="/impressum">Impressum</a><span class="sep">|</span>
+  <a href="/datenschutz">Datenschutz</a>
+</nav>
+<div class="hr"></div>
+
+<!-- HERO -->
+<section class="wrap">
+  <div class="card faq-hero">
+    <div class="h1">Häufige Fragen</div>
+    <p class="faq-kicker">Kurz, klar, ohne Floskeln. Wenn etwas fehlt: <a href="mailto:koni@knbs.ch">koni@knbs.ch</a></p>
+    <div class="faq-search">
+      <input id="faqSearch" placeholder="Suchen: Runden, Züge, Preis, Technik, Datenschutz …">
+      <button class="btn" id="faqClear">Zurücksetzen</button>
+    </div>
+  </div>
+</section>
+
+<!-- LISTE -->
+<section class="wrap">
+  <div id="faqList" class="faq-list">
+    <!-- Items werden serverseitig gerendert (Fallback) und clientseitig filterbar -->
+    {{ faq_items | safe }}
+  </div>
+</section>
+
+<footer class="wrap footer">
+  <div class="footer-links">
+    <a href="/">Home</a><span>|</span>
+    <a href="/module">Modul-Übersicht</a><span>|</span>
+    <a href="/faq">FAQ</a><span>|</span>
+    <a href="/impressum">Impressum</a><span>|</span>
+    <a href="/datenschutz">Datenschutz</a><span>|</span>
+    <a href="/sitemap.xml">Sitemap</a>
+  </div>
+  <div class="mini">Zahlungsabwicklung über Stripe</div>
+  <div class="mini">© <span id="y"></span> Debatti.ch · knbs Strittmatter · UID CHE-116.056.863 · Bifangstrasse 46, CH-5430 Wettingen · <a href="mailto:koni@knbs.ch">koni@knbs.ch</a></div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear()</script>
+
+<script>
+(function(){
+  const q = document.getElementById('faqSearch');
+  const c = document.getElementById('faqClear');
+  const list = document.getElementById('faqList');
+  c.addEventListener('click', ()=>{ q.value=''; filter(''); q.focus() });
+  q.addEventListener('input', ()=> filter(q.value));
+
+  function filter(text){
+    const t = text.trim().toLowerCase();
+    for(const item of list.querySelectorAll('.faq-item')){
+      const hay = item.getAttribute('data-hay') || '';
+      item.style.display = hay.includes(t) ? '' : 'none';
+    }
+  }
+
+  // Toggle
+  list.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.faq-q'); if(!btn) return;
+    const it = btn.closest('.faq-item'); it.classList.toggle('open');
+    history.replaceState(null,'', '#'+it.id); // Deeplink
+  });
+
+  // Deeplink: /faq#preise o.ä.
+  if(location.hash){
+    const target = document.querySelector(location.hash);
+    if(target){ target.classList.add('open'); target.scrollIntoView({behavior:'smooth',block:'start'}) }
+  }
+})();
+</script>
+</body></html>
