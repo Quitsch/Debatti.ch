@@ -61,6 +61,31 @@ def datenschutz():
 def sitemap():
     return render_template('sitemap.html')
 
+@app.route('/sitemap.xml')
+def sitemap_xml():
+    pages = [
+        ("/", "daily"),
+        ("/sparring", "daily"),
+        ("/faq", "weekly"),
+        ("/impressum", "monthly"),
+        ("/datenschutz", "monthly"),
+        ("/sitemap", "monthly")
+    ]
+    
+    base_url = "https://debatti.ch"
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    
+    for path, changefreq in pages:
+        xml += '  <url>\n'
+        xml += f'    <loc>{base_url}{path}</loc>\n'
+        xml += f'    <changefreq>{changefreq}</changefreq>\n'
+        xml += '  </url>\n'
+    
+    xml += '</urlset>'
+    
+    return xml, 200, {'Content-Type': 'application/xml'}
+
 @app.route('/faq')
 def faq():
     items = [
