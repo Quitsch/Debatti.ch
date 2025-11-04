@@ -60,6 +60,10 @@ def datenschutz():
 def sitemap():
     return render_template('sitemap.html')
 
+@app.route('/faq')
+def faq():
+    return render_template('faq.html')
+
 @app.route('/api/session/new', methods=['POST'])
 def new_session():
     session_id = str(uuid.uuid4())
