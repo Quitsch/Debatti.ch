@@ -4,13 +4,16 @@ let sessionId = null;
 let currentRound = 0;
 let currentDifficulty = 2;
 let audioBlob = null;
-let demoToken = null;
-let isDemo = false;
+const isDemo = new URLSearchParams(location.search).get('demo') === '1';
+let demoToken = localStorage.getItem('debatti_demo_token');
 
-const urlParams = new URLSearchParams(window.location.search);
-if (urlParams.get('demo') === '1') {
-    isDemo = true;
-    demoToken = localStorage.getItem('debatti_demo_token');
+function authHeaders() {
+    const h = {'Content-Type': 'application/json'};
+    if (isDemo && demoToken) h['Authorization'] = 'Bearer ' + demoToken;
+    return h;
+}
+
+if (isDemo) {
     console.log('Demo-Modus aktiviert');
 }
 
@@ -167,16 +170,9 @@ async function processAudio(blob) {
 
         transcriptArea.value = 'Sie: ' + transcript;
 
-        const headers = {
-            'Content-Type': 'application/json'
-        };
-        if (isDemo && demoToken) {
-            headers['Authorization'] = `Bearer ${demoToken}`;
-        }
-
         const replyResponse = await fetch('/api/reply', {
             method: 'POST',
-            headers: headers,
+            headers: authHeaders(),
             body: JSON.stringify({
                 session_id: sessionId,
                 text: transcript,
