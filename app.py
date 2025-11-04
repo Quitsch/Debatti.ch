@@ -44,6 +44,18 @@ SYSTEM_PROMPTS = {
 def index():
     return render_template('index.html')
 
+@app.route('/impressum')
+def impressum():
+    return render_template('impressum.html')
+
+@app.route('/datenschutz')
+def datenschutz():
+    return render_template('datenschutz.html')
+
+@app.route('/sitemap')
+def sitemap():
+    return render_template('sitemap.html')
+
 @app.route('/api/session/new', methods=['POST'])
 def new_session():
     session_id = str(uuid.uuid4())
