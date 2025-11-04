@@ -102,7 +102,7 @@ def faq():
         {
             "id": "zaehlung",
             "q": "Wann wird eine Runde gezählt?",
-            "a": "Sobald der <b>erste KI-Antwortzug</b> der Runde erfolgreich ausgeliefert wurde. Abbrüche danach verfallen (keine Salami-Taktik). Fehler zählen nicht."
+            "a": "Sobald der <b>erste KI-Antwortzug</b> der Runde erfolgreich ausgeliefert wurde. Abbrüche danach verfallen (keine Salami-Taktik)."
         },
         {
             "id": "modi",
@@ -128,12 +128,37 @@ def faq():
             "id": "support",
             "q": "Wie erreiche ich Support?",
             "a": "Einfach per E-Mail: <a href='mailto:koni@knbs.ch'>koni@knbs.ch</a>. Kurze Beschreibung + Screenshot hilft."
+        },
+        {
+            "id": "einwand_zu_teuer",
+            "q": "Das ist ja teuer – wieso sollte ich für KI-Training zahlen?",
+            "a": "Weil <b>kostenloses Training nichts wert ist</b>. Debatti kontert in Echtzeit, mit Stimme und Kontext. Du bekommst Feedback, das du in einem echten Gespräch sofort einsetzen kannst. Wenn du dadurch einen einzigen Kunden mehr überzeugst, hast du das Vielfache wieder drin."
+        },
+        {
+            "id": "einwand_zu_kuenstlich",
+            "q": "KI klingt doch unnatürlich. Was bringt mir das?",
+            "a": "Die KI ist nicht da, um dich zu loben. Sie konfrontiert dich mit Widerstand, Gegenfragen, Unterbrüchen – genau wie reale Menschen. Du trainierst <b>Reaktionsgeschwindigkeit und Schlagfertigkeit</b>. Unangenehm? Ja. Wirksam? Auch ja."
+        },
+        {
+            "id": "einwand_kein_zeit",
+            "q": "Ich habe keine Zeit für sowas.",
+            "a": "Dann brauchst du es am dringendsten. Eine Runde dauert rund <b>15 Minuten</b>. Dafür bekommst du ein Feedback, das dein Auftreten messbar verändert. Keine Seminartage, keine Folien – nur du und der Widerstand."
+        },
+        {
+            "id": "einwand_fuer_profis",
+            "q": "Ist das nicht nur was für Profis?",
+            "a": "Nein. Es ist für Menschen mit Anspruch. Ob du verhandelst, verkaufst oder präsentierst: Wer überzeugt, gewinnt. Und wer übt, überzeugt. Punkt."
+        },
+        {
+            "id": "einwand_feedback",
+            "q": "Kann ich das Feedback speichern oder exportieren?",
+            "a": "Ja. Du kannst jedes Transkript und alle KI-Kommentare als <b>.txt-Datei exportieren</b>. Damit siehst du, wie dein Stil sich über Zeit verändert. Fortschritt ist messbar – Ausreden nicht."
         }
     ]
 
     html_items = []
     for it in items:
-        hay = (it["q"] + " " + it["a"]).lower().replace("<b>","").replace("</b>","")
+        hay = (it["q"] + " " + it["a"]).lower().replace("<b>","").replace("</b>","").replace("<i>","").replace("</i>","")
         block = f"""
         <div id="{it['id']}" class="faq-item" data-hay="{hay}">
             <button class="faq-q"><span>{it['q']}</span><span class="chev">›</span></button>

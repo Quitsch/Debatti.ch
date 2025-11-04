@@ -1,0 +1,85 @@
+@app.route("/faq")
+def faq():
+    items = [
+      {
+        "id":"definition",
+        "q":"Was gilt als Gesprächsrunde?",
+        "a":"""Eine Runde besteht aus <b>10 Zügen im Kontext</b>. Ein Zug: Du sprichst, drückst <i>Stopp</i>, die KI antwortet. Der Kontext bleibt über alle 10 Züge erhalten."""
+      },
+      {
+        "id":"dauer",
+        "q":"Wie lange darf ich pro Zug sprechen?",
+        "a":"Bis zu 5 Minuten. Die KI antwortet erst nach Stopp. Bei 5 Minuten wird automatisch beendet (Hinweis erscheint)."
+      },
+      {
+        "id":"zaehlung",
+        "q":"Wann wird eine Runde gezählt?",
+        "a":"Sobald der <b>erste KI-Antwortzug</b> der Runde erfolgreich ausgeliefert wurde. Abbrüche danach verfallen (keine Salami-Taktik)."
+      },
+      {
+        "id":"modi",
+        "q":"Welche Trainingsmodi gibt es?",
+        "a":"Aktuell zwei: <b>Verhandeln in schwierigen Situationen</b> und <b>Verkaufen hochwertiger Produkte</b>. Härtegrad 1–3."
+      },
+      {
+        "id":"technik",
+        "q":"Welche Technik brauche ich?",
+        "a":"Ein Browser mit Mikrofonzugriff. Audio läuft lokal auf, wir nutzen Whisper für Transkription und TTS für Antworten."
+      },
+      {
+        "id":"datenschutz",
+        "q":"Wie sieht es mit Datenschutz aus?",
+        "a":"Wir speichern nur das Nötigste: anonyme Sitzungslogs (MESZ), optional deine E-Mail für den Zugangscode. Keine Weitergabe an Dritte ausser für die Zahlungsabwicklung."
+      },
+      {
+        "id":"preise",
+        "q":"Wie sieht das Preismodell aus?",
+        "a":"Option A (Start): Einmalzahlung mit Runden-Kontingent. Option B (Credits) und Premium-Abo sind geplant. Aktuelle Preise auf der Startseite."
+      },
+      {
+        "id":"support",
+        "q":"Wie erreiche ich Support?",
+        "a":"Einfach per E-Mail: <a href='mailto:koni@knbs.ch'>koni@knbs.ch</a>. Kurze Beschreibung + Screenshot hilft."
+      },
+
+      # ---- NEUE SEKTION: echte Einwände ----
+      {
+        "id":"einwand_zu_teuer",
+        "q":"Das ist ja teuer – wieso sollte ich für KI-Training zahlen?",
+        "a":"Weil <b>kostenloses Training nichts wert ist</b>. Debatti kontert in Echtzeit, mit Stimme und Kontext. Du bekommst Feedback, das du in einem echten Gespräch sofort einsetzen kannst. Wenn du dadurch einen einzigen Kunden mehr überzeugst, hast du das Vielfache wieder drin."
+      },
+      {
+        "id":"einwand_zu_kuenstlich",
+        "q":"KI klingt doch unnatürlich. Was bringt mir das?",
+        "a":"Die KI ist nicht da, um dich zu loben. Sie konfrontiert dich mit Widerstand, Gegenfragen, Unterbrüchen – genau wie reale Menschen. Du trainierst <b>Reaktionsgeschwindigkeit und Schlagfertigkeit</b>. Unangenehm? Ja. Wirksam? Auch ja."
+      },
+      {
+        "id":"einwand_kein_zeit",
+        "q":"Ich habe keine Zeit für sowas.",
+        "a":"Dann brauchst du es am dringendsten. Eine Runde dauert rund <b>15 Minuten</b>. Dafür bekommst du ein Feedback, das dein Auftreten messbar verändert. Keine Seminartage, keine Folien – nur du und der Widerstand."
+      },
+      {
+        "id":"einwand_fuer_profis",
+        "q":"Ist das nicht nur was für Profis?",
+        "a":"Nein. Es ist für Menschen mit Anspruch. Ob du verhandelst, verkaufst oder präsentierst: Wer überzeugt, gewinnt. Und wer übt, überzeugt. Punkt."
+      },
+      {
+        "id":"einwand_feedback",
+        "q":"Kann ich das Feedback speichern oder exportieren?",
+        "a":"Ja. Du kannst jedes Transkript und alle KI-Kommentare als <b>.txt-Datei exportieren</b>. Damit siehst du, wie dein Stil sich über Zeit verändert. Fortschritt ist messbar – Ausreden nicht."
+      }
+    ]
+
+    # Rendern (gleich wie zuvor)
+    html_items = []
+    for it in items:
+      hay = (it["q"] + " " + it["a"]).lower().replace("<b>","").replace("</b>","")
+      block = f"""
+      <div id="{it['id']}" class="faq-item" data-hay="{hay}">
+        <button class="faq-q"><span>{it['q']}</span><span class="chev">›</span></button>
+        <div class="faq-a"><p class="lead">{it['a']}</p></div>
+      </div>
+      """
+      html_items.append(block)
+
+    return render_template("faq.html", faq_items=Markup("\n".join(html_items)))
