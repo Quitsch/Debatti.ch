@@ -270,8 +270,8 @@ def reply():
     is_demo, max_seconds, max_turns = enforce_demo_limits(request, session['round_count'])
     
     if session['round_count'] >= max_turns:
-        error_msg = "Demo beendet! Hol dir Zugang für weitere Runden." if is_demo else "Session-Limit erreicht"
-        return jsonify({"error": error_msg, "is_demo": is_demo}), 400
+        error_msg = "Demo beendet. Testzug verbraucht." if is_demo else "Session-Limit erreicht"
+        return jsonify({"error": error_msg, "is_demo": is_demo}), 402
     
     system_prompt = SYSTEM_PROMPTS[mode][difficulty]
     

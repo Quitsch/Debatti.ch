@@ -71,9 +71,12 @@ difficultyButtons.forEach(btn => {
     });
 });
 
+let recordingTimeout = null;
+
 recordBtn.addEventListener('click', async () => {
-    if (currentRound >= 10) {
-        showError('Session-Limit erreicht. Sie haben bereits 10 Runden absolviert.');
+    const maxTurns = isDemo ? 1 : 10;
+    if (currentRound >= maxTurns) {
+        showError('Session-Limit erreicht. Sie haben bereits ' + maxTurns + ' Runden absolviert.');
         return;
     }
 
@@ -100,6 +103,10 @@ recordBtn.addEventListener('click', async () => {
         };
 
         mediaRecorder.onstop = async () => {
+            if (recordingTimeout) {
+                clearTimeout(recordingTimeout);
+                recordingTimeout = null;
+            }
             audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
             await processAudio(audioBlob);
             stream.getTracks().forEach(track => track.stop());
@@ -110,6 +117,17 @@ recordBtn.addEventListener('click', async () => {
         stopBtn.disabled = false;
         recordingIndicator.classList.remove('hidden');
 
+        const maxSeconds = isDemo ? 120 : 300;
+        recordingTimeout = setTimeout(() => {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                showError(`Maximale Aufnahmezeit (${maxSeconds}s) erreicht. Aufnahme wird gestoppt.`);
+                mediaRecorder.stop();
+                recordBtn.disabled = false;
+                stopBtn.disabled = true;
+                recordingIndicator.classList.add('hidden');
+            }
+        }, maxSeconds * 1000);
+
     } catch (error) {
         showError('Fehler beim Zugriff auf Mikrofon: ' + error.message);
     }
@@ -117,6 +135,10 @@ recordBtn.addEventListener('click', async () => {
 
 stopBtn.addEventListener('click', () => {
     if (mediaRecorder && mediaRecorder.state === 'recording') {
+        if (recordingTimeout) {
+            clearTimeout(recordingTimeout);
+            recordingTimeout = null;
+        }
         mediaRecorder.stop();
         recordBtn.disabled = false;
         stopBtn.disabled = true;
