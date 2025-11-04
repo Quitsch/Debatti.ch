@@ -44,6 +44,28 @@ SYSTEM_PROMPTS = {
     }
 }
 
+DEMO_SECRET = os.getenv("DEBATTI_SIGNING_KEY") or "change-me"
+DEMO_CACHE = {}
+
+def _fingerprint(req):
+    raw = (req.headers.get('User-Agent','') + '|' + req.remote_addr).encode('utf-8')
+    return hashlib.sha256(raw).hexdigest()[:32]
+
+def _is_demo(token: str):
+    try:
+        data = jwt.decode(token, DEMO_SECRET, algorithms=["HS256"])
+        return data.get("typ") == "demo", data
+    except Exception:
+        return False, {}
+
+def enforce_demo_limits(req, current_turn: int):
+    auth = req.headers.get("Authorization", "")
+    token = auth.split("Bearer ")[-1].strip() if "Bearer" in auth else None
+    is_demo, data = _is_demo(token) if token else (False, {})
+    max_seconds = 120 if is_demo else 300
+    max_turns = 1 if is_demo else 10
+    return is_demo, max_seconds, max_turns
+
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -172,6 +194,16 @@ def faq():
 
     return render_template("faq.html", faq_items=Markup("\n".join(html_items)))
 
+@app.route('/demo/start', methods=['POST'])
+def demo_start():
+    fp = _fingerprint(request)
+    if DEMO_CACHE.get(fp) and time.time() - DEMO_CACHE[fp] < 24*3600:
+        return jsonify({"error": "Demo bereits genutzt. Danke für dein Interesse!"}), 429
+    payload = {"typ": "demo", "fp": fp, "iat": int(time.time()), "exp": int(time.time()+24*3600)}
+    token = jwt.encode(payload, DEMO_SECRET, algorithm="HS256")
+    DEMO_CACHE[fp] = time.time()
+    return jsonify({"token": token})
+
 @app.route('/api/session/new', methods=['POST'])
 def new_session():
     session_id = str(uuid.uuid4())
@@ -235,8 +267,11 @@ def reply():
     
     session = sessions[session_id]
     
-    if session['round_count'] >= 10:
-        return jsonify({"error": "Session-Limit erreicht"}), 400
+    is_demo, max_seconds, max_turns = enforce_demo_limits(request, session['round_count'])
+    
+    if session['round_count'] >= max_turns:
+        error_msg = "Demo beendet! Hol dir Zugang für weitere Runden." if is_demo else "Session-Limit erreicht"
+        return jsonify({"error": error_msg, "is_demo": is_demo}), 400
     
     system_prompt = SYSTEM_PROMPTS[mode][difficulty]
     
