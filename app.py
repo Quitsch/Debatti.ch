@@ -132,7 +132,7 @@ def faq():
         {
             "id": "einwand_zu_teuer",
             "q": "Das ist ja teuer – wieso sollte ich für KI-Training zahlen?",
-            "a": "Weil <b>kostenloses Training nichts wert ist</b>. Debatti kontert in Echtzeit, mit Stimme und Kontext. Du bekommst Feedback, das du in einem echten Gespräch sofort einsetzen kannst. Wenn du dadurch einen einzigen Kunden mehr überzeugst, hast du das Vielfache wieder drin."
+            "a": "Weil <b>kostenloses Training nichts wert ist</b>. Debatti kontert in Echtzeit, mit Stimme und Kontext. Du bekommst Feedback, das du in einem echten Gespräch sofort einsetzen kannst. Wenn du dadurch <b>einen einzigen Kunden oder Verhandlungspartner mehr</b> überzeugst, hast du das Vielfache wieder drin."
         },
         {
             "id": "einwand_zu_kuenstlich",
