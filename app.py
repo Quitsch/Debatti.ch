@@ -4,6 +4,7 @@ import uuid
 from datetime import datetime
 from flask import Flask, request, jsonify, send_file, render_template
 from flask_cors import CORS
+from markupsafe import Markup
 from openai import OpenAI
 from io import BytesIO
 import pytz
@@ -62,92 +63,61 @@ def sitemap():
 
 @app.route('/faq')
 def faq():
-    faq_data = [
+    items = [
         {
-            "id": "kosten",
-            "question": "Was kostet Debatti.ch?",
-            "answer": "Das Preismodell wird aktuell finalisiert. Geplant ist eine Einmalzahlung für einen Zugangscode, der Ihnen unbegrenzten Zugang zu allen Trainingsmodi und Härtegraden ermöglicht. Keine Registrierungspflicht.",
-            "keywords": "zahlung preis kosten chf stripe bezahlen"
+            "id": "definition",
+            "q": "Was gilt als Gesprächsrunde?",
+            "a": """Eine Runde besteht aus <b>10 Zügen im Kontext</b>. Ein Zug: Du sprichst, drückst <i>Stopp</i>, die KI antwortet. Der Kontext bleibt über alle 10 Züge erhalten."""
         },
         {
-            "id": "zugangscode",
-            "question": "Wie funktioniert der Zugangscode?",
-            "answer": "Nach der Zahlung erhalten Sie einen Zugangscode per E-Mail. Diesen Code geben Sie auf der Startseite im Feld \"Code einlösen\" ein. Das Guthaben wird sofort aktiviert und Sie können mit dem Training starten.",
-            "keywords": "code zugangscode einlösen aktivieren guthaben"
+            "id": "dauer",
+            "q": "Wie lange darf ich pro Zug sprechen?",
+            "a": "Bis zu 5 Minuten. Die KI antwortet erst nach Stopp. Bei 5 Minuten wird automatisch beendet (Hinweis erscheint)."
         },
         {
-            "id": "training",
-            "question": "Wie funktioniert das Training?",
-            "answer": "Sie wählen einen Trainingsmodus (Verhandlung oder Verkauf) und einen Härtegrad (1-3). Dann sprechen Sie direkt ins Mikrofon. Whisper transkribiert Ihre Aussage, GPT-4 generiert eine passende Gegenantwort, und Sie erhalten konkrete Verbesserungsvorschläge. Eine Runde besteht aus 10 Zügen, wobei der Kontext erhalten bleibt.",
-            "keywords": "training runden züge ablauf funktionsweise"
+            "id": "zaehlung",
+            "q": "Wann wird eine Runde gezählt?",
+            "a": "Sobald der <b>erste KI-Antwortzug</b> der Runde erfolgreich ausgeliefert wurde. Abbrüche danach verfallen (keine Salami-Taktik). Fehler zählen nicht."
         },
         {
             "id": "modi",
-            "question": "Welche Trainingsmodi gibt es?",
-            "answer": "<strong>Verhandeln in schwierigen Situationen:</strong> Die KI stellt Gegenfragen, zeigt Widerstand und nimmt harte Positionen ein. Sie üben, bei Konflikten klar zu bleiben und sich durchzusetzen.<br><br><strong>Verkaufen hochwertiger Produkte:</strong> Die KI agiert als kritischer Käufer mit Einwänden und Skepsis. Sie trainieren, Mehrwert zu kommunizieren und zu überzeugen.",
-            "keywords": "modi trainingsmodus verhandlung verkauf unterschied"
+            "q": "Welche Trainingsmodi gibt es?",
+            "a": "Aktuell zwei: <b>Verhandeln in schwierigen Situationen</b> und <b>Verkaufen hochwertiger Produkte</b>. Härtegrad 1–3."
         },
         {
-            "id": "härtegrade",
-            "question": "Was bedeuten die Härtegrade?",
-            "answer": "<strong>1 - Fair:</strong> Die KI ist bestimmt, aber fair. Gezielte Gegenfragen, sachlich und direkt.<br><br><strong>2 - Hart:</strong> Die KI gibt nicht leicht nach. Kritische Gegenfragen, deutlicher Widerstand.<br><br><strong>3 - Sehr Hart:</strong> Die KI ist anspruchsvoll und kompromisslos. Bohrende Fragen, keine schwachen Argumente akzeptiert.",
-            "keywords": "härtegrad schwierigkeit niveau stufe"
-        },
-        {
-            "id": "feedback",
-            "question": "Welches Feedback erhalte ich?",
-            "answer": "Nach jedem Zug erhalten Sie 2–3 präzise Verbesserungsimpulse. Die KI analysiert Ihre Aussage und gibt konkrete, umsetzbare Tipps – keine Floskeln, sondern direkte Hinweise zur Optimierung Ihrer Argumentation.",
-            "keywords": "feedback verbesserung tipps impulse"
-        },
-        {
-            "id": "export",
-            "question": "Kann ich meine Transkripte exportieren?",
-            "answer": "Ja, Sie können Ihre Trainings-Sessions als .txt-Datei exportieren. Der Export enthält alle Ihre Aussagen, die KI-Antworten und das Feedback.",
-            "keywords": "export download speichern transkript"
-        },
-        {
-            "id": "registrierung",
-            "question": "Muss ich mich registrieren?",
-            "answer": "Nein, eine Registrierung ist nicht zwingend erforderlich. Sie können direkt mit einem Zugangscode starten. Für erweiterte Funktionen (z.B. Speicherung über Sitzungen hinweg) wird später ein optionales Login angeboten.",
-            "keywords": "registrierung account anmeldung pflicht"
-        },
-        {
-            "id": "browser",
-            "question": "Welche Browser-Berechtigungen benötige ich?",
-            "answer": "Debatti.ch benötigt Zugriff auf Ihr Mikrofon für die Voice-Aufnahme. Beim ersten Mal wird Ihr Browser Sie um Erlaubnis fragen. Wir empfehlen Chrome, Firefox oder Safari für optimale Kompatibilität.",
-            "keywords": "mikrofon aufnahme browser erlaubnis"
+            "id": "technik",
+            "q": "Welche Technik brauche ich?",
+            "a": "Ein Browser mit Mikrofonzugriff. Audio läuft lokal auf, wir nutzen Whisper für Transkription und TTS für Antworten."
         },
         {
             "id": "datenschutz",
-            "question": "Wie sicher sind meine Daten?",
-            "answer": "Ihre Audio-Aufnahmen werden über HTTPS übertragen und nur für die Transkription verwendet. Transkripte und Feedback werden temporär in Ihrer Session gespeichert. Details finden Sie in unserer <a href=\"/datenschutz\" style=\"color:var(--violett);font-weight:700\">Datenschutzerklärung</a>.",
-            "keywords": "datenschutz daten speicherung sicherheit"
+            "q": "Wie sieht es mit Datenschutz aus?",
+            "a": "Wir speichern nur das Nötigste: anonyme Sitzungslogs (MESZ), optional deine E-Mail für den Zugangscode. Keine Weitergabe an Dritte ausser für die Zahlungsabwicklung."
         },
         {
-            "id": "probleme",
-            "question": "Was tun bei technischen Problemen?",
-            "answer": "Prüfen Sie zunächst, ob Ihr Browser Zugriff auf das Mikrofon hat. Aktualisieren Sie die Seite und versuchen Sie es erneut. Bei anhaltenden Problemen kontaktieren Sie uns unter <a href=\"mailto:koni@knbs.ch\" style=\"color:var(--violett);font-weight:700\">koni@knbs.ch</a>.",
-            "keywords": "technische probleme fehler browser mikrofon"
+            "id": "preise",
+            "q": "Wie sieht das Preismodell aus?",
+            "a": "Option A (Start): Einmalzahlung mit Runden-Kontingent. Option B (Credits) und Premium-Abo sind geplant. Aktuelle Preise auf der Startseite."
+        },
+        {
+            "id": "support",
+            "q": "Wie erreiche ich Support?",
+            "a": "Einfach per E-Mail: <a href='mailto:koni@knbs.ch'>koni@knbs.ch</a>. Kurze Beschreibung + Screenshot hilft."
         }
     ]
-    
-    # Generate FAQ items HTML
-    faq_html = ""
-    for item in faq_data:
-        haystack = f"{item['question']} {item['answer']} {item['keywords']}".lower()
-        faq_html += f'''
-        <div class="faq-item" id="{item['id']}" data-hay="{haystack}">
-            <button class="faq-q">
-                <span>{item['question']}</span>
-                <span class="chev">▶</span>
-            </button>
-            <div class="faq-a">
-                <p>{item['answer']}</p>
-            </div>
+
+    html_items = []
+    for it in items:
+        hay = (it["q"] + " " + it["a"]).lower().replace("<b>","").replace("</b>","")
+        block = f"""
+        <div id="{it['id']}" class="faq-item" data-hay="{hay}">
+            <button class="faq-q"><span>{it['q']}</span><span class="chev">›</span></button>
+            <div class="faq-a"><p class="lead">{it['a']}</p></div>
         </div>
-        '''
-    
-    return render_template('faq.html', faq_items=faq_html)
+        """
+        html_items.append(block)
+
+    return render_template("faq.html", faq_items=Markup("\n".join(html_items)))
 
 @app.route('/api/session/new', methods=['POST'])
 def new_session():
