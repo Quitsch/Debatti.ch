@@ -215,6 +215,18 @@ textarea{
 .hidden{display:none!important}
 audio{display:none}
 
+/* Tag / Badge */
+.tag{
+  display:inline-block;
+  padding:6px 12px;
+  background:var(--violett);
+  color:#fff;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+
 /* Footer */
 footer{
   margin-top:48px;

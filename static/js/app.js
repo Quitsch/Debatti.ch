@@ -15,6 +15,10 @@ function authHeaders() {
 
 if (isDemo) {
     console.log('Demo-Modus aktiviert');
+    const demoBadge = document.getElementById('demoBadge');
+    if (demoBadge) {
+        demoBadge.style.display = 'inline-block';
+    }
 }
 
 function showDemoModal() {
