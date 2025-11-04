@@ -117,7 +117,7 @@
             <div class="card">
                 <div class="h2">Zahlung</div>
                 <p class="lead">Checkout folgt in Kürze. Bis dahin Demo starten.</p>
-                <button class="btn wfull" onclick="location.href='/sparring'">Demo starten</button>
+                <button class="btn wfull" onclick="startDemo()">Testzug kostenlos</button>
             </div>
             <div class="card">
                 <div class="h2">Code einlösen</div>
@@ -149,6 +149,21 @@
     </footer>
 
     <script>
+        async function startDemo() {
+            try {
+                const r = await fetch('/demo/start', {method: 'POST'});
+                const d = await r.json();
+                if (d.token) {
+                    localStorage.setItem('debatti_demo_token', d.token);
+                    location.href = '/sparring?demo=1';
+                } else {
+                    alert(d.error || 'Demo nicht verfügbar');
+                }
+            } catch (err) {
+                alert('Fehler beim Starten der Demo: ' + err.message);
+            }
+        }
+
         function redeemCode() {
             const code = document.getElementById('redeemTokenHome').value.trim();
             if (!code) {

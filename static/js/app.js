@@ -4,6 +4,15 @@ let sessionId = null;
 let currentRound = 0;
 let currentDifficulty = 2;
 let audioBlob = null;
+let demoToken = null;
+let isDemo = false;
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('demo') === '1') {
+    isDemo = true;
+    demoToken = localStorage.getItem('debatti_demo_token');
+    console.log('Demo-Modus aktiviert');
+}
 
 const recordBtn = document.getElementById('btnRecord');
 const stopBtn = document.getElementById('btnStop');
@@ -136,11 +145,16 @@ async function processAudio(blob) {
 
         transcriptArea.value = 'Sie: ' + transcript;
 
+        const headers = {
+            'Content-Type': 'application/json'
+        };
+        if (isDemo && demoToken) {
+            headers['Authorization'] = `Bearer ${demoToken}`;
+        }
+
         const replyResponse = await fetch('/api/reply', {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
+            headers: headers,
             body: JSON.stringify({
                 session_id: sessionId,
                 text: transcript,
@@ -151,7 +165,13 @@ async function processAudio(blob) {
 
         if (!replyResponse.ok) {
             const errorData = await replyResponse.json();
-            throw new Error(errorData.error || 'Antwort fehlgeschlagen');
+            if (errorData.is_demo && errorData.error.includes('Demo beendet')) {
+                showError(errorData.error + ' Jetzt auf debatti.ch buchen!');
+                recordBtn.disabled = true;
+            } else {
+                throw new Error(errorData.error || 'Antwort fehlgeschlagen');
+            }
+            return;
         }
 
         const replyData = await replyResponse.json();
