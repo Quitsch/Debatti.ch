@@ -1,0 +1,125 @@
+templates/index.html – Inhalt straffen (ersetze die bisherigen Hero/Benefit/Schritte/Preis-Abschnitte durch Folgendes)
+<!-- HERO -->
+<div class="wrap">
+  <div class="card hero">
+    <div class="h1">Verhandeln und Verkaufen. Mit echtem Widerstand.</div>
+    <p class="lead">Voice-Sparring mit KI: Du argumentierst, die KI kontert – hart aber fair. Zehn Züge pro Runde, Kontext bleibt bestehen.</p>
+    <div class="cta-row" style="margin-top:10px">
+      <button class="btn btn-primary" onclick="location.href='/app'">Direkt zum Sparring</button>
+      <button class="btn" onclick="location.href='/login'">Login für registrierte User</button>
+    </div>
+  </div>
+</div>
+
+<!-- NUTZEN -->
+<div class="wrap">
+  <div class="row cols-1">
+    <div class="card">
+      <div class="benefit">
+        <div class="icon">💬</div>
+        <div>
+          <div class="h2">Voice-basiert</div>
+          <p class="lead">Du sprichst direkt ins Mikrofon. Whisper transkribiert, die KI antwortet per Sprache.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="benefit">
+        <div class="icon">🎯</div>
+        <div>
+          <div class="h2">Konkretes Feedback</div>
+          <p class="lead">Zu jeder Antwort erhältst du 2–3 präzise Verbesserungsimpulse. Keine Floskeln.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="benefit">
+        <div class="icon">⚡</div>
+        <div>
+          <div class="h2">10-Züge-Runden</div>
+          <p class="lead">Eine Runde = 10 Züge im Kontext: du sprichst, KI antwortet. Härtegrad frei wählbar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SO FUNKTIONIERT'S -->
+<div class="wrap">
+  <div class="section-title">So funktioniert’s</div>
+
+  <div class="card">
+    <div class="step">
+      <div class="badge">1</div>
+      <div>
+        <div class="h2">Zugang buchen</div>
+        <p class="lead">Einmal zahlen, Code erhalten. Keine Registrierungspflicht.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="badge">2</div>
+      <div>
+        <div class="h2">Code einlösen</div>
+        <p class="lead">Code im Feld eingeben, Guthaben wird aktiviert.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">
+      <div class="badge">3</div>
+      <div>
+        <div class="h2">Training starten</div>
+        <p class="lead">Modus wählen, Härte festlegen. Jede Runde umfasst 10 Züge mit KI-Antwort.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRAININGSMODI -->
+<div class="wrap">
+  <div class="section-title">Die 2 Trainingsmodi</div>
+
+  <div class="card">
+    <div class="h2">Verhandeln in schwierigen Situationen</div>
+    <p class="lead">Gegenfragen, Widerstand, harte Positionen. Übe klare Linie und Durchsetzung.</p>
+  </div>
+
+  <div class="card">
+    <div class="h2">Verkaufen hochwertiger Produkte</div>
+    <p class="lead">Kritische Käufer, Einwände, Skepsis. Trainiere Nutzenkommunikation und Abschluss.</p>
+  </div>
+</div>
+
+<!-- PREIS (neutral, bis final) -->
+<div class="wrap">
+  <div class="section-title">Preis</div>
+  <div class="card price-box" style="text-align:center">
+    <p class="amount">Wird aktualisiert</p>
+    <p class="note">Einmalzahlung. Zugangscode per E-Mail. Keine Registrierungspflicht.</p>
+  </div>
+</div>
+
+<!-- REGISTRIERUNG / LOGIN / SPARRING CTA -->
+<div class="wrap">
+  <div class="row cols-3">
+    <div class="card">
+      <div class="h2">Zahlung</div>
+      <p class="lead">Checkout folgt in Kürze. Bis dahin Demo starten.</p>
+      <button class="btn wfull" onclick="location.href='/app'">Demo starten</button>
+    </div>
+    <div class="card">
+      <div class="h2">Code einlösen</div>
+      <input id="redeemTokenHome" placeholder="Code eingeben">
+      <div style="height:10px"></div>
+      <button class="btn wfull" onclick="redeem(document.getElementById('redeemTokenHome').value)">Einlösen</button>
+    </div>
+    <div class="card">
+      <div class="h2">Login vorhanden?</div>
+      <button class="btn btn-primary wfull" onclick="location.href='/login'">Login</button>
+    </div>
+  </div>
+</div>

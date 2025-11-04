@@ -145,6 +145,7 @@ textarea{
 
 /* Grids */
 .row{display:grid;gap:16px}
+.row.cols-1{grid-template-columns:1fr}
 .row.cols-3{grid-template-columns:repeat(3,1fr)}
 .row.cols-2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:900px){.row.cols-3,.row.cols-2{grid-template-columns:1fr}}
