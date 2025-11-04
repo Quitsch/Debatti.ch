@@ -227,6 +227,60 @@ audio{display:none}
   letter-spacing:.02em;
 }
 
+/* Breadcrumb */
+.breadcrumb{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:12px 0 20px;
+  font-size:14px;
+  color:var(--muted);
+}
+.breadcrumb a{
+  color:var(--violett);
+  text-decoration:none;
+  font-weight:600;
+}
+.breadcrumb a:hover{
+  text-decoration:underline;
+}
+.breadcrumb span.current{
+  color:var(--graphit);
+  font-weight:700;
+}
+
+/* Sticky CTA (nur Demo) */
+.sticky-cta{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:var(--white);
+  border-top:3px solid var(--violett);
+  box-shadow:0 -4px 12px rgba(0,0,0,.15);
+  padding:12px 20px;
+  z-index:999;
+}
+.sticky-cta-content{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.sticky-cta-text{
+  font-weight:700;
+  color:var(--violett);
+  font-size:15px;
+  letter-spacing:.02em;
+}
+.sticky-cta .btn{
+  padding:10px 16px;
+  font-size:14px;
+}
+
 /* Footer */
 footer{
   margin-top:48px;

@@ -227,6 +227,10 @@ async function processAudio(blob) {
         if (replyData.demo_finished) {
             localStorage.setItem('debatti_demo_used', 'true');
             recordBtn.disabled = true;
+            const stickyCta = document.getElementById('stickyCta');
+            if (stickyCta) {
+                stickyCta.style.display = 'block';
+            }
             showDemoModal();
         } else if (currentRound >= 10) {
             recordBtn.disabled = true;

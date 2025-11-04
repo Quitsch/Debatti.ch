@@ -18,6 +18,12 @@
         </header>
         <div class="hr"></div>
 
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <span>→</span>
+            <span class="current">Sparring</span>
+        </div>
+
         <div class="panel">
             <div class="section-title">Trainingsmodus</div>
             <select id="mode">
@@ -78,6 +84,15 @@
         <div id="loading" class="loading-box hidden">
             <div class="spinner"></div>
             <span>Verarbeitung läuft...</span>
+        </div>
+    </div>
+
+    <div id="stickyCta" class="sticky-cta" style="display:none">
+        <div class="sticky-cta-content">
+            <span class="sticky-cta-text">Testzug abgeschlossen?</span>
+            <button class="btn btn-primary" onclick="location.href='/'">10 Runden freischalten</button>
+            <button class="btn" onclick="location.href='/faq'">Zur FAQ</button>
+            <button class="btn" onclick="location.href='/'">Zur Übersicht</button>
         </div>
     </div>
 
