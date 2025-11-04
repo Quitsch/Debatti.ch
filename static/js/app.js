@@ -207,7 +207,10 @@ async function processAudio(blob) {
         currentRound = replyData.round;
         currentRoundDisplay.textContent = currentRound;
 
-        if (currentRound >= 10) {
+        if (replyData.demo_finished) {
+            recordBtn.disabled = true;
+            showError('Demo abgeschlossen! Du hast gesehen, wie Debatti.ch funktioniert. Jetzt auf debatti.ch buchen für volle 10 Runden!');
+        } else if (currentRound >= 10) {
             recordBtn.disabled = true;
             showError('Session-Limit erreicht. Sie haben 10 Runden absolviert.');
         }

@@ -325,12 +325,17 @@ def reply():
         sessions[session_id] = session
         save_sessions(sessions)
         
-        return jsonify({
+        response_data = {
             "response": ai_response,
             "feedback": feedback,
             "round": session['round_count'],
             "duration_ms": duration_ms
-        })
+        }
+        
+        if is_demo:
+            response_data["demo_finished"] = True
+        
+        return jsonify(response_data)
     
     except Exception as e:
         return jsonify({"error": f"Fehler bei der Antwort: {str(e)}"}), 500
