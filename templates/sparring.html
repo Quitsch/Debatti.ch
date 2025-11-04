@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparring - Debatti.ch</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon32.png">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <a class="brand" href="/">
+                <div class="logo"></div>
+                <div class="word">Debatti.ch</div>
+            </a>
+            <div class="tagline">Sprich klüger. Verhandle härter.</div>
+        </header>
+        <div class="hr"></div>
+
+        <div class="panel">
+            <div class="section-title">Trainingsmodus</div>
+            <select id="mode">
+                <option value="verhandlung">Verhandeln in schwierigen Situationen</option>
+                <option value="verkauf">Verkaufen hochwertiger Produkte</option>
+            </select>
+
+            <div class="section-title">Härtegrad</div>
+            <div class="toggle">
+                <div class="opt" data-level="1">1 - Fair</div>
+                <div class="opt active" data-level="2">2 - Hart</div>
+                <div class="opt" data-level="3">3 - Sehr Hart</div>
+            </div>
+        </div>
+
+        <div class="panel record mt-14">
+            <div class="record-stack">
+                <button class="btn btn-primary" id="btnRecord">Aufnahme starten</button>
+                <button class="btn" id="btnStop" disabled><span class="stop-icon"></span> Stopp</button>
+            </div>
+            
+            <div id="recording-indicator" class="hidden">
+                <span class="pulse"></span>
+                Aufnahme läuft...
+            </div>
+        </div>
+
+        <div class="counter" id="counter">Runde&nbsp;<strong id="current-round">0</strong>&nbsp;/ 10</div>
+
+        <div class="panel mt-14">
+            <div class="section-title">Transkript</div>
+            <textarea id="transcript-area" rows="6" placeholder="Ihr Transkript erscheint hier…" readonly></textarea>
+        </div>
+
+        <div id="response-section" class="panel hidden mt-14">
+            <div class="section-title">Sparringspartner</div>
+            <textarea id="response-text" rows="6" readonly></textarea>
+            
+            <button class="btn btn-primary mt-10" id="play-audio-btn">▶️ Abspielen</button>
+            
+            <audio id="audio-player"></audio>
+        </div>
+
+        <div id="feedback-section" class="panel hidden mt-14">
+            <div class="section-title">Feedback</div>
+            <textarea id="feedback-text" class="feedback-content" rows="8" readonly></textarea>
+        </div>
+
+        <div class="panel mt-14">
+            <button class="btn btn-primary" id="export-btn" disabled>📥 Transkript exportieren (.txt)</button>
+        </div>
+
+        <div id="error-message" class="error-box hidden"></div>
+        
+        <div id="loading" class="loading-box hidden">
+            <div class="spinner"></div>
+            <span>Verarbeitung läuft...</span>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-nav">
+            <a href="/">Home</a>
+            <span>|</span>
+            <a href="/sparring">Sparring</a>
+            <span>|</span>
+            <a href="/impressum">Impressum</a>
+            <span>|</span>
+            <a href="/datenschutz">Datenschutz</a>
+            <span>|</span>
+            <a href="/sitemap">Sitemap</a>
+        </div>
+        <div class="footer-info">
+            <p>Zahlungsabwicklung über Stripe</p>
+            <p>© 2025 Debatti.ch · knbs Strittmatter · UID CHE-116.056.863 · Bifangstrasse 46, CH-5430 Wettingen · koni@knbs.ch</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

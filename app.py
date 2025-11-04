@@ -44,6 +44,10 @@ SYSTEM_PROMPTS = {
 def index():
     return render_template('index.html')
 
+@app.route('/sparring')
+def sparring():
+    return render_template('sparring.html')
+
 @app.route('/impressum')
 def impressum():
     return render_template('impressum.html')
