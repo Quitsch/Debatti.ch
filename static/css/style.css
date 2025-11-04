@@ -247,9 +247,39 @@ footer{
   margin:0;
 }
 
+/* — Hero Karte gross & klar — */
+.hero { padding:28px 28px 22px; border-radius:18px; box-shadow:0 12px 28px rgba(0,0,0,.12) }
+.hero .h1 { font-size:34px; font-weight:900; margin:0 0 8px; letter-spacing:.015em; color:var(--graphit) }
+.hero .lead { font-size:16px; opacity:.95 }
+
+/* — Nutzen-Karten enger & lesbar — */
+.benefit { display:flex; align-items:flex-start; gap:12px }
+.benefit .icon { font-size:18px; line-height:1.2 }
+
+/* — CTA-Zeile — */
+.cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
+.cta-row .btn { min-width:240px }
+
+/* — Schritte — */
+.step { display:flex; gap:12px; align-items:flex-start }
+.step .badge { width:28px; height:28px; border-radius:999px; background:var(--violett); color:#fff; font-weight:900; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0 }
+
+/* — Sektionen — */
+.section-title { font-weight:900; font-size:22px; margin:6px 0 10px; color:var(--graphit) }
+
+/* — Preisblock (neutral bis final) — */
+.price-box .amount { font-size:36px; font-weight:900; color:var(--violett); margin:0 }
+.price-box .note { opacity:.9 }
+
+/* — Buttons breiter & konsistent — */
+.btn.wfull { width:100% }
+.h1{font-size:32px;font-weight:900;margin:0 0 12px;letter-spacing:.015em}
+
 /* Mobile Feinschnitt */
 @media (max-width:720px){
   .brand .word{font-size:48px}
   .tagline{font-size:16px}
   #btnRecord{min-width:220px}
+  .cta-row{flex-direction:column;align-items:center}
+  .cta-row .btn{width:100%;max-width:320px}
 }
