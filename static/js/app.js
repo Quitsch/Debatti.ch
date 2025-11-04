@@ -17,6 +17,23 @@ if (isDemo) {
     console.log('Demo-Modus aktiviert');
 }
 
+function showDemoModal() {
+    const html = `
+    <div class="card" style="max-width:520px;margin:0 auto;text-align:center">
+      <div class="h2">Testzug abgeschlossen</div>
+      <p class="lead">Gut. Du bist dran für echte Runden: 10 Züge pro Runde, mit vollem Kontext.</p>
+      <div class="cta-row" style="margin-top:10px">
+        <button class="btn btn-primary" onclick="location.href='/'">10 Runden freischalten</button>
+        <button class="btn" onclick="location.href='/'">Zur Übersicht</button>
+        <button class="btn" onclick="location.href='/faq'">FAQ</button>
+      </div>
+    </div>`;
+    const host = document.createElement('div');
+    host.style = "position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:9999";
+    host.innerHTML = html;
+    document.body.appendChild(host);
+}
+
 const recordBtn = document.getElementById('btnRecord');
 const stopBtn = document.getElementById('btnStop');
 const recordingIndicator = document.getElementById('recording-indicator');
@@ -204,8 +221,9 @@ async function processAudio(blob) {
         currentRoundDisplay.textContent = currentRound;
 
         if (replyData.demo_finished) {
+            localStorage.setItem('debatti_demo_used', 'true');
             recordBtn.disabled = true;
-            showError('Demo abgeschlossen! Du hast gesehen, wie Debatti.ch funktioniert. Jetzt auf debatti.ch buchen für volle 10 Runden!');
+            showDemoModal();
         } else if (currentRound >= 10) {
             recordBtn.disabled = true;
             showError('Session-Limit erreicht. Sie haben 10 Runden absolviert.');
