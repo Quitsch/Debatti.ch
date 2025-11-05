@@ -25,7 +25,7 @@ body{
 /* Header / Marke */
 header{display:flex;align-items:center;justify-content:space-between;margin:6px 0 8px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--graphit)}
-.brand .logo{width:40px;height:40px;background:url('/static/favicon32.png') center/contain no-repeat}
+.brand .logo{width:56px;height:56px;background:url('/static/favicon32.png') center/contain no-repeat}
 .brand .word{
   font-weight:900; letter-spacing:.015em;
   font-size:64px; line-height:1; color:var(--violett);
