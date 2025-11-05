@@ -23,9 +23,9 @@ body{
 .wrap{max-width:1100px;margin:0 auto;padding:28px;padding-bottom:48px}
 
 /* Header / Marke */
-header{display:flex;align-items:center;justify-content:space-between;margin:12px 0 14px}
-.brand{display:flex;align-items:center;gap:20px;text-decoration:none;color:var(--graphit)}
-.brand .logo{width:120px;height:120px;background:url('/static/logo.png') center/contain no-repeat}
+header{display:flex;align-items:center;justify-content:space-between;margin:16px 0 18px}
+.brand{display:flex;align-items:center;gap:24px;text-decoration:none;color:var(--graphit)}
+.brand .logo{width:200px;height:200px;background:url('/static/logo.png') center/contain no-repeat;flex-shrink:0}
 .brand .word{
   font-weight:900; letter-spacing:.015em;
   font-size:64px; line-height:1; color:var(--violett);
